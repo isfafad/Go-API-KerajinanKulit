@@ -16,7 +16,7 @@ func ConnectDB() {
 	port := "5432"
 	username := "postgres"
 	password := "isfa797"
-	database := "donor_darah"
+	database := "kerajinan_kulit_stag"
 	sslmode := "disable"
 
 	connectionString := fmt.Sprintf("host=%s port=%s user=%s password=%s dbname=%s sslmode=%s",
@@ -42,6 +42,8 @@ func ConnectDB() {
 }
 
 func AutoMigrate() {
-	DB.AutoMigrate(&models.User{}, &models.Admin{}, &models.DaftarDonor{},
-		&models.Gol_Darah{}, &models.Jadwal{}, &models.Order{}, &models.Pusat{}, &models.Stok{})
+	DB.AutoMigrate(&models.User{}, &models.Kategori{}, &models.Produk{}, &models.ItemKeranjang{},
+		&models.Keranjang{}, &models.DeviceToken{}, &models.Chat{}, &models.RiwayatPesanan{},
+		&models.OngkosKirim{}, &models.Livechat{}, &models.LivechatRooms{}, &models.PesananUser{},
+		&models.Pesanan{}, &models.PesananSelesai{})
 }

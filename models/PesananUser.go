@@ -1,10 +1,10 @@
-package kerajinan_kulit
+package models
 
 type PesananUser struct {
 	JumlahPesanan int  `gorm:"column:jumlah_pesanan"`
 	ID            uint `gorm:"primaryKey"`
-	UserID        uint `gorm:"foreignKey:UserID"`
-	User          User
+	UserID        uint `gorm:"column:user_id"`
+	User          User `gorm:"foreignKey:UserID"`
 }
 
 func (u *PesananUser) TableName() string {

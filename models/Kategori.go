@@ -1,4 +1,4 @@
-package kerajinan_kulit
+package models
 
 type Kategori struct {
 	ID   uint `gorm:"primarykey"`

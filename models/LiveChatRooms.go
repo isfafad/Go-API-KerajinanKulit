@@ -1,4 +1,4 @@
-package kerajinan_kulit
+package models
 
 type LivechatRooms struct {
 	ID   uint   `gorm:"primaryKey"`
