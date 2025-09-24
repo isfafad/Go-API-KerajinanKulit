@@ -1,7 +1,10 @@
 package middleware
 
 import (
+	"app/utils"
+	"fmt"
 	"net/http"
+	"strings"
 
 	"github.com/golang-jwt/jwt/v5"
 	"github.com/labstack/echo/v4"
@@ -9,44 +12,42 @@ import (
 
 func AuthorizationUser(next echo.HandlerFunc) echo.HandlerFunc {
 	return func(c echo.Context) error {
-		// Dapatkan token dari header Authorization
-		tokenString := c.Request().Header.Get("Authorization")
-
-		if tokenString == "" {
-			return c.JSON(http.StatusUnauthorized, map[string]interface{}{
-				"message": "Token is missing",
-			})
+		authHeader := c.Request().Header.Get("Authorization")
+		if authHeader == "" {
+			return c.JSON(http.StatusUnauthorized, utils.ErrorResponse("Token is missing"))
 		}
 
-		// Lakukan verifikasi token
+		// Handle format "Bearer <token>"
+		var tokenString string
+		if strings.HasPrefix(authHeader, "Bearer ") {
+			tokenString = authHeader[7:]
+		} else {
+			tokenString = authHeader
+		}
+
 		token, err := jwt.ParseWithClaims(tokenString, &jwtCustomClaims{}, func(token *jwt.Token) (interface{}, error) {
-			return []byte("1234"), nil // Ganti dengan secret key yang sebenarnya
+			// mencegah serangan JWT "alg=none", tanp ini penyerang bisa mengirim token dengan alg: none dan melewati verifikasi secret key
+			if _, ok := token.Method.(*jwt.SigningMethodHMAC); !ok {
+				return nil, fmt.Errorf("unexpected signing method: %v", token.Header["alg"])
+			}
+			return []byte("1234"), nil // secret key
 		})
 
 		if err != nil {
-			return c.JSON(http.StatusUnauthorized, map[string]interface{}{
-				"message": "Invalid token",
-			})
+			return c.JSON(http.StatusUnauthorized, utils.ErrorResponse("Invalid token"))
 		}
 
-		// Cek apakah token valid
 		if claims, ok := token.Claims.(*jwtCustomClaims); ok && token.Valid {
-			// Token valid, Anda dapat mengakses klaim-klaim di sini, seperti claims.Admin
-
-			// Misalnya, jika Anda ingin memeriksa apakah pengguna adalah admin
-			if claims.Admin == false {
-				// Pengguna adalah User, izinkan eksekusi rute berikutnya
+			if claims.IsAdmin == false {
+				// simpan info user ke context untuk digunakan di handler
+				c.Set("user_id", claims.ID)
+				c.Set("email", claims.Email)
 				return next(c)
 			} else {
-				// Pengguna bukan admin, kembalikan kesalahan atau respons sesuai
-				return c.JSON(http.StatusForbidden, map[string]interface{}{
-					"message": "Permission denied",
-				})
+				return c.JSON(http.StatusForbidden, utils.ErrorResponse("Permission denied: user only"))
 			}
 		}
 
-		return c.JSON(http.StatusUnauthorized, map[string]interface{}{
-			"message": "Invalid token",
-		})
+		return c.JSON(http.StatusUnauthorized, utils.ErrorResponse("Invalid token"))
 	}
 }

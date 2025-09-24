@@ -18,12 +18,15 @@ func Init() *echo.Echo {
 		return c.String(http.StatusOK, "Selamat Datang di API Sistem Kerajinan Kulit !!!")
 	})
 
-	//user routes
+	//register and login routes
 	e.POST("/user/login", controller.Login)
+	e.POST("/user/register", controller.UserRegister)
+	e.POST("/admin/login", controller.AdminLogin)
 
 	//admin routes
 	adminGroup := e.Group("/admin")
 	adminGroup.Use(middleware.AuthorizationAdmin)
+	adminGroup.POST("/createstok", controller.AdminAddProduct)
 
 	return e
 }

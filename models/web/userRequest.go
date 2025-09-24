@@ -1,17 +1,16 @@
 package web
 
-import (
-	"time"
-)
+type UserRegisterRequest struct {
+	Username string `json:"username" form:"username"`
+	FullName string `json:"fullname" form:"fullname"`
+	Email    string `json:"email" form:"email"`
+	Password string `json:"password" form:"password"`
+	NoHP     string `json:"no_hp" form:"no_hp"`
+}
 
-type UserRequest struct {
-	Name     		string `json:"name" form:"name"`
-	Email    		string `json:"email" form:"email"`
-	Password 		string `json:"password" form:"password"`
-	Tanggal_Lahir	time.Time `json:"Tanggal_Lahir" form:"Tanggal_Lahir"`
-	Gender   		string `json:"gender" form:"gender"`
-	Alamat   		string `json:"alamat" form:"alamat"`
-	Gol_Darah 		string `json:"gol_darah" form:"gol_darah"`
+type UserRegisterResponse struct {
+	Email    string `json:"email"`
+	Username string `json:"username"`
 }
 
 type LoginRequest struct {

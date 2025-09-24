@@ -11,20 +11,19 @@ import (
 )
 
 type jwtCustomClaims struct {
-	ID    uint   `json:"id"`
-	Name  string `json:"name"`
-	Email string `json:"email"`
-	Admin bool   `json:"admin"`
+	ID      uint   `json:"id"`
+	Email   string `json:"email"`
+	IsAdmin bool   `json:"admin"`
 	jwt.RegisteredClaims
 }
 
-func CreateToken(userId int, name string, isAdmin bool) string {
+func CreateToken(userId int, email string, isAdmin bool) string {
 	var payloadParser jwtCustomClaims
 
 	payloadParser.ID = uint(userId)
-	payloadParser.Name = name
+	payloadParser.Email = email
 	payloadParser.ExpiresAt = jwt.NewNumericDate(time.Now().Add(time.Minute * 60))
-	payloadParser.Admin = isAdmin
+	payloadParser.IsAdmin = isAdmin
 
 	token := jwt.NewWithClaims(jwt.SigningMethodHS256, payloadParser)
 	t, _ := token.SignedString([]byte("1234"))
@@ -44,7 +43,6 @@ func ComparePassword(hash, password string) error {
 
 	return nil
 }
-
 
 func NotFoundHandler(next echo.HandlerFunc) echo.HandlerFunc {
 	return func(c echo.Context) error {
