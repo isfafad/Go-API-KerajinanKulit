@@ -5,22 +5,12 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="1bef77e4-ca6e-4033-bec1-94d8950cc010" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/controller/adminAddProduct.go" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/controller/adminLogin.go" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/controller/userRegister.go" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/models/web/adminAddProductRequest.go" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/.gitignore" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/Mini_Project-main-tenpoles.iml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/modules.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/modules.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/controller/userController.go" beforeDir="false" afterPath="$PROJECT_DIR$/controller/userLogin.go" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/middleware/auth.go" beforeDir="false" afterPath="$PROJECT_DIR$/middleware/auth.go" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/middleware/authAdmin.go" beforeDir="false" afterPath="$PROJECT_DIR$/middleware/authAdmin.go" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/middleware/authUser.go" beforeDir="false" afterPath="$PROJECT_DIR$/middleware/authUser.go" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/models/web/adminResponse.go" beforeDir="false" afterPath="$PROJECT_DIR$/models/web/adminResponse.go" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/models/web/registRequest.go" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/models/web/registResponse.go" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/models/web/userRequest.go" beforeDir="false" afterPath="$PROJECT_DIR$/models/web/userRequest.go" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/models/web/userResponse.go" beforeDir="false" afterPath="$PROJECT_DIR$/models/web/userResponse.go" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/controller/adminDeleteProduct.go" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/controller/adminGetAllProduct.go" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/controller/adminUpdateProduct.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/controller/adminAddProduct.go" beforeDir="false" afterPath="$PROJECT_DIR$/controller/adminAddProduct.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/models/web/adminAddProductRequest.go" beforeDir="false" afterPath="$PROJECT_DIR$/models/web/adminAddProductRequest.go" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/routes/api.go" beforeDir="false" afterPath="$PROJECT_DIR$/routes/api.go" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />

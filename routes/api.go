@@ -26,7 +26,10 @@ func Init() *echo.Echo {
 	//admin routes
 	adminGroup := e.Group("/admin")
 	adminGroup.Use(middleware.AuthorizationAdmin)
-	adminGroup.POST("/createstok", controller.AdminAddProduct)
+	adminGroup.GET("/getallproduct", controller.AdminGetAllProduct)
+	adminGroup.POST("/addproduct", controller.AdminAddProduct)
+	adminGroup.PUT("/updateproduct/:id", controller.AdminUpdateProduct)
+	adminGroup.DELETE("/deleteproduct/:id", controller.AdminDeleteProduct)
 
 	return e
 }
