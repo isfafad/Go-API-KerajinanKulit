@@ -3,22 +3,28 @@ package controller
 import (
 	"app/config"
 	"app/models"
-	"app/models/web"
+	"app/models/DTO"
 	"app/utils"
 	"errors"
 	"github.com/labstack/echo/v4"
 	"gorm.io/gorm"
 	"net/http"
+	"strconv"
 )
 
 func AdminUpdateProduct(c echo.Context) error {
 	// Ambil ID produk dari parameter URL
-	productID := c.Param("id")
-	if productID == "" {
+	idStr := c.Param("id")
+	if idStr == "" {
 		return c.JSON(http.StatusBadRequest, utils.ErrorResponse("Product ID is required"))
 	}
 
-	var updateProductRequest web.AdminAddOrUpdateProductRequest
+	productID, err := strconv.Atoi(idStr)
+	if err != nil {
+		return c.JSON(http.StatusBadRequest, utils.ErrorResponse("Invalid product ID, Product ID must be a number"))
+	}
+
+	var updateProductRequest DTO.AdminAddOrUpdateProductRequest
 
 	if err := c.Bind(&updateProductRequest); err != nil {
 		return c.JSON(http.StatusBadRequest, utils.ErrorResponse("Invalid request body"))
@@ -68,12 +74,7 @@ func AdminUpdateProduct(c echo.Context) error {
 		return c.JSON(http.StatusInternalServerError, utils.ErrorResponse("Failed to update product"))
 	}
 
-	// Refresh data dari database (opsional, jika ingin mengembalikan data terbaru)
-	if err := config.DB.First(&produkDB, produkDB.ID).Error; err != nil {
-		return c.JSON(http.StatusInternalServerError, utils.ErrorResponse("Failed to fetch updated product"))
-	}
-
-	response := web.AdminAddOrUpdateProductResponse{
+	response := DTO.AdminAddOrUpdateProductResponse{
 		Nama:       produkDB.Nama,
 		Harga:      produkDB.Harga,
 		Stok:       produkDB.Stok,

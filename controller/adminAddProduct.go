@@ -3,14 +3,14 @@ package controller
 import (
 	"app/config"
 	"app/models"
-	"app/models/web"
+	"app/models/DTO"
 	"app/utils"
 	"github.com/labstack/echo/v4"
 	"net/http"
 )
 
 func AdminAddProduct(c echo.Context) error {
-	var addProductRequest web.AdminAddOrUpdateProductRequest
+	var addProductRequest DTO.AdminAddOrUpdateProductRequest
 
 	if err := c.Bind(&addProductRequest); err != nil {
 		return c.JSON(http.StatusBadRequest, utils.ErrorResponse("Invalid request body"))
@@ -30,7 +30,7 @@ func AdminAddProduct(c echo.Context) error {
 		return c.JSON(http.StatusInternalServerError, utils.ErrorResponse("Failed to add data product"))
 	}
 
-	response := web.AdminAddOrUpdateProductResponse{
+	response := DTO.AdminAddOrUpdateProductResponse{
 		Nama:       produkDB.Nama,
 		Harga:      produkDB.Harga,
 		Stok:       produkDB.Stok,

@@ -4,14 +4,14 @@ import (
 	"app/config"
 	"app/middleware"
 	"app/models"
-	"app/models/web"
+	"app/models/DTO"
 	"app/utils"
 	"github.com/labstack/echo/v4"
 	"net/http"
 )
 
 func UserRegister(c echo.Context) error {
-	var user web.UserRegisterRequest
+	var user DTO.UserRegisterRequest
 
 	if err := c.Bind(&user); err != nil {
 		return c.JSON(http.StatusBadRequest, utils.ErrorResponse("Invalid request body"))
@@ -34,7 +34,7 @@ func UserRegister(c echo.Context) error {
 	}
 
 	// Return the response without including a JWT token
-	response := web.UserRegisterResponse{
+	response := DTO.UserRegisterResponse{
 		Email:    user.Email,
 		Username: user.Username,
 	}
@@ -42,7 +42,7 @@ func UserRegister(c echo.Context) error {
 	return c.JSON(http.StatusOK, utils.SuccessResponse("Register successful", response))
 }
 
-func PassBody(users web.UserRegisterRequest) *models.User {
+func PassBody(users DTO.UserRegisterRequest) *models.User {
 	return &models.User{
 		Email:    users.Email,
 		Password: users.Password,

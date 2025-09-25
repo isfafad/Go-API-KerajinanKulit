@@ -4,14 +4,14 @@ import (
 	"app/config"
 	"app/middleware"
 	"app/models"
-	"app/models/web"
+	"app/models/DTO"
 	"app/utils"
 	"github.com/labstack/echo/v4"
 	"net/http"
 )
 
 func AdminLogin(c echo.Context) error {
-	var loginRequest web.LoginRequest
+	var loginRequest DTO.LoginRequest
 
 	if err := c.Bind(&loginRequest); err != nil {
 		return c.JSON(http.StatusBadRequest, utils.ErrorResponse("Invalid request body"))
@@ -32,7 +32,7 @@ func AdminLogin(c echo.Context) error {
 
 	token := middleware.CreateToken(int(user.ID), user.Email, true) // true = isAdmin
 
-	response := web.AdminLoginResponse{
+	response := DTO.AdminLoginResponse{
 		Email: user.Email,
 		Token: token,
 	}

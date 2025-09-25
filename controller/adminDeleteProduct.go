@@ -10,9 +10,14 @@ import (
 )
 
 func AdminDeleteProduct(c echo.Context) error {
-	productID, err := strconv.Atoi(c.Param("id"))
+	idStr := c.Param("id")
+	if idStr == "" {
+		return c.JSON(http.StatusBadRequest, utils.ErrorResponse("Product ID is required"))
+	}
+
+	productID, err := strconv.Atoi(idStr)
 	if err != nil {
-		return c.JSON(http.StatusBadRequest, utils.ErrorResponse("Invalid product ID"))
+		return c.JSON(http.StatusBadRequest, utils.ErrorResponse("Invalid product ID, Product ID must be a number"))
 	}
 
 	// Hapus data produk dari database berdasarkan ID
