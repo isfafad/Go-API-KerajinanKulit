@@ -10,7 +10,7 @@ type Produk struct {
 	Nama       string         `gorm:"not null"`
 	Deskripsi  string         `gorm:"type:text"`
 	Stok       int32          `gorm:"default:1"`
-	BeratGram  uint           `gorm:"column:berat_gram"`
+	BeratGram  int            `gorm:"column:berat_gram"`
 	Gambar     string         `gorm:"type:varchar(255)"`
 	Harga      int64          `gorm:"column:harga"`
 	CreatedAt  time.Time      `gorm:"autoCreateTime"`

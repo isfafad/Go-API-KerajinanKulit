@@ -28,7 +28,7 @@ func Init() *echo.Echo {
 	userGroup.Use(middleware.AuthorizationUser)
 	userGroup.GET("/getallproduct", controller.UserGetAllProduct)
 	userGroup.GET("/getdetailproduct/:id", controller.UserGetDetailProduct)
-	userGroup.POST("/postaddcartitem/:iduser/:idproduct", controller.UserPostAddCartItem)
+	userGroup.POST("/postaddcart/items", controller.UserPostAddOrUpdateCartItem)
 
 	//admin routes
 	adminGroup := e.Group("/admin")

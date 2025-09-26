@@ -15,3 +15,30 @@ type UserGetAllProductsResponse struct {
 	Gambar string `json:"gambar"`
 	Harga  int64  `json:"harga"`
 }
+
+// DTO utama untuk response keranjang
+type UserGetCartResponse struct {
+	ID             uint               `json:"id"`
+	UserID         uint               `json:"user_id"`
+	TotalSementara int64              `json:"total_sementara"`
+	JumlahBerat    int                `json:"jumlah_berat"`
+	Items          []CartItemResponse `json:"items"`
+}
+
+// DTO untuk Item Keranjang dalam response
+type CartItemResponse struct {
+	ID          uint                `json:"id"`
+	ProdukID    uint                `json:"produk_id"`
+	JumlahItem  uint                `json:"jumlah_item"`
+	KeranjangID uint                `json:"keranjang_id"`
+	Produk      CartProductResponse `json:"produk"`
+}
+
+// DTO untuk Produk dalam response keranjang
+type CartProductResponse struct {
+	ID        uint   `json:"id"`
+	Nama      string `json:"nama"`
+	Harga     int64  `json:"harga"`
+	BeratGram int    `json:"berat_gram"`
+	Gambar    string `json:"gambar"`
+}
