@@ -1,7 +1,8 @@
 package routes
 
 import (
-	"app/controller"
+	"app/controller/admin"
+	"app/controller/user"
 	"app/middleware"
 	"net/http"
 
@@ -19,24 +20,26 @@ func Init() *echo.Echo {
 	})
 
 	//register and login routes
-	e.POST("/user/login", controller.Login)
-	e.POST("/user/register", controller.UserRegister)
-	e.POST("/admin/login", controller.AdminLogin)
+	e.POST("/user/login", user.Login)
+	e.POST("/user/register", user.UserRegister)
+	e.POST("/admin/login", admin.AdminLogin)
 
 	//user routes
 	userGroup := e.Group("/user")
 	userGroup.Use(middleware.AuthorizationUser)
-	userGroup.GET("/getallproduct", controller.UserGetAllProduct)
-	userGroup.GET("/getdetailproduct/:id", controller.UserGetDetailProduct)
-	userGroup.POST("/postaddcart/items", controller.UserPostAddOrUpdateCartItem)
+	userGroup.GET("/getallproduct", user.UserGetAllProduct)
+	userGroup.GET("/getdetailproduct/:id", user.UserGetDetailProduct)
+	userGroup.POST("/postaddcart/items", user.UserPostAddOrUpdateCartItem)
+	userGroup.GET("/getcart/items", user.UserGetCart)
+	userGroup.DELETE("/deletecart/items/:product_id", user.UserDeleteCartItem)
 
 	//admin routes
 	adminGroup := e.Group("/admin")
 	adminGroup.Use(middleware.AuthorizationAdmin)
-	adminGroup.GET("/getallproduct", controller.AdminGetAllProduct)
-	adminGroup.POST("/addproduct", controller.AdminAddProduct)
-	adminGroup.PUT("/updateproduct/:id", controller.AdminUpdateProduct)
-	adminGroup.DELETE("/deleteproduct/:id", controller.AdminDeleteProduct)
+	adminGroup.GET("/getallproduct", admin.AdminGetAllProduct)
+	adminGroup.POST("/addproduct", admin.AdminAddProduct)
+	adminGroup.PUT("/updateproduct/:id", admin.AdminUpdateProduct)
+	adminGroup.DELETE("/deleteproduct/:id", admin.AdminDeleteProduct)
 
 	return e
 }

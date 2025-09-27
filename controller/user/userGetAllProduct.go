@@ -1,4 +1,4 @@
-package controller
+package user
 
 import (
 	"app/config"
@@ -9,9 +9,9 @@ import (
 	"net/http"
 )
 
-func AdminGetAllProduct(c echo.Context) error {
-	// Mengambil semua produk dari database
-	var produk []DTO.AdminGetAllProductsResponse
+func UserGetAllProduct(c echo.Context) error {
+	// Mengambil semua stok darah dari database
+	var produk []DTO.UserGetAllProductsResponse
 
 	if err := config.DB.Model(&models.Produk{}).
 		Select("nama, gambar, harga").
