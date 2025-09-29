@@ -17,3 +17,11 @@ type UserAddOrUpdateCartItemRequest struct {
 	ProductID int  `json:"product_id" validate:"required"`
 	Quantity  uint `json:"quantity" validate:"required,min=1"`
 }
+
+//type UserAddShippingRequest struct {
+//	BiayaOngkir   int64  `json:"biaya_ongkir"`
+//	Provinsi      string `json:"provinsi"`
+//	Kota          string `json:"kota"`
+//	Kurir         string `json:"kurir"`
+//	AlamatLengkap string `json:"alamat_lengkap"`
+//}

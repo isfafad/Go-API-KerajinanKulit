@@ -2,7 +2,7 @@ package models
 
 import "time"
 
-type PesananSelesai struct {
+type ItemPesananSelesai struct {
 	ID               uint           `gorm:"primaryKey"`
 	MetodePembayaran string         `gorm:"type:varchar(20);not null;default:'belumditentukan'"`
 	TotalHarga       int64          `gorm:"column:total_harga"`
@@ -17,14 +17,14 @@ type PesananSelesai struct {
 	PesananID        uint           `gorm:"column:pesanan_id"`
 	UserIDAsUser     uint           `gorm:"column:user_id_as_user"`
 	UserIDAsAdmin    uint           `gorm:"column:user_id_as_admin"`
-	Keranjang        Keranjang      `gorm:"foreignKey:KeranjangID"`
 	RiwayatPesanan   RiwayatPesanan `gorm:"foreignKey:RiwayatPesananID"`
+	Keranjang        Keranjang      `gorm:"foreignKey:KeranjangID"`
 	OngkosKirim      OngkosKirim    `gorm:"foreignKey:OngkirID"`
-	Pesanan          Pesanan        `gorm:"foreignKey:PesananID"`
+	ItemPesanan      ItemPesanan    `gorm:"foreignKey:PesananID"`
 	UserPembeli      User           `gorm:"foreignKey:UserIDAsUser"`
 	UserAdmin        User           `gorm:"foreignKey:UserIDAsAdmin"`
 }
 
-func (u *PesananSelesai) TableName() string {
-	return "PesananSelesai"
+func (u *ItemPesananSelesai) TableName() string {
+	return "ItemPesananSelesai"
 }

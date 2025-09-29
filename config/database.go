@@ -44,6 +44,6 @@ func ConnectDB() {
 func AutoMigrate() {
 	DB.AutoMigrate(&models.User{}, &models.Kategori{}, &models.Produk{}, &models.ItemKeranjang{},
 		&models.Keranjang{}, &models.DeviceToken{}, &models.Chat{}, &models.RiwayatPesanan{},
-		&models.OngkosKirim{}, &models.Livechat{}, &models.LivechatRooms{}, &models.PesananUser{},
-		&models.Pesanan{}, &models.PesananSelesai{})
+		&models.OngkosKirim{}, &models.Livechat{}, &models.LivechatRooms{}, &models.Pesanan{},
+		&models.ItemPesanan{}, &models.ItemPesananSelesai{})
 }

@@ -4,10 +4,11 @@ import "time"
 
 type OngkosKirim struct {
 	ID            uint      `gorm:"primaryKey"`
-	TotalBiaya    int64     `gorm:"column:total_biaya"`  // dalam sen
-	HargaProduk   int64     `gorm:"column:harga_produk"` // dalam sen
+	TotalBiaya    int64     `gorm:"column:total_biaya"`
+	BiayaOngkir   int64     `gorm:"column:biaya_ongkir"`
 	Provinsi      string    `gorm:"column:provinsi"`
 	Kota          string    `gorm:"column:kota"`
+	Kurir         string    `gorm:"column:kurir"`
 	AlamatLengkap string    `gorm:"column:alamat_lengkap;type:text"`
 	CreatedAt     time.Time `gorm:"autoCreateTime"`
 	UpdatedAt     time.Time `gorm:"autoCreateTime"`
@@ -17,6 +18,6 @@ type OngkosKirim struct {
 	Keranjang     Keranjang `gorm:"foreignKey:KeranjangID"`
 }
 
-func (u *Kategori) OngkosKirim() string {
+func (OngkosKirim) TableName() string {
 	return "OngkosKirim"
 }

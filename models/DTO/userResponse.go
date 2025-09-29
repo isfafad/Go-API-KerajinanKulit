@@ -42,3 +42,21 @@ type CartProductResponse struct {
 	BeratGram int    `json:"berat_gram"`
 	Gambar    string `json:"gambar"`
 }
+
+type UserShippingResponse struct {
+	ID                          uint         `json:"id"`
+	UserID                      uint         `json:"user_id"`
+	Provinsi                    string       `json:"provinsi"`
+	Kota                        string       `json:"kota"`
+	Kurir                       string       `json:"kurir"`
+	AlamatLengkap               string       `json:"alamat_lengkap"`
+	TotalBiaya                  int64        `json:"total_biaya"`
+	BiayaOngkir                 int64        `json:"biaya_ongkir"`
+	TotalWeightAndTemporaryCost TWTCResponse `json:"keranjang"`
+}
+
+type TWTCResponse struct {
+	ID             uint  `json:"id"`
+	TotalSementara int64 `json:"total_sementara"`
+	JumlahBerat    int   `json:"jumlah_berat"`
+}
