@@ -11,11 +11,13 @@ type OngkosKirim struct {
 	Kurir         string    `gorm:"column:kurir"`
 	AlamatLengkap string    `gorm:"column:alamat_lengkap;type:text"`
 	CreatedAt     time.Time `gorm:"autoCreateTime"`
-	UpdatedAt     time.Time `gorm:"autoCreateTime"`
-	UserID        uint      `gorm:"column:user_id"`
-	KeranjangID   uint      `gorm:"column:keranjang_id"`
-	User          User      `gorm:"foreignKey:UserID"`
-	Keranjang     Keranjang `gorm:"foreignKey:KeranjangID"`
+	UpdatedAt     time.Time `gorm:"autoUpdateTime"`
+
+	UserID      uint `gorm:"column:user_id"`
+	KeranjangID uint `gorm:"column:keranjang_id"`
+
+	User      User      `gorm:"foreignKey:UserID"`
+	Keranjang Keranjang `gorm:"foreignKey:KeranjangID"`
 }
 
 func (OngkosKirim) TableName() string {
