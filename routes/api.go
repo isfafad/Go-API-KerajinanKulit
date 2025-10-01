@@ -32,9 +32,9 @@ func Init() *echo.Echo {
 	userGroup.POST("/postaddcart/items", user.UserPostAddOrUpdateCartItem)
 	userGroup.GET("/getcart/items", user.UserGetCart)
 	userGroup.DELETE("/deletecart/items/:product_id", user.UserDeleteCartItem)
-	userGroup.POST("/postcod/order/:keranjang_id", user.UserPostCod)
-	userGroup.GET("/getshipping/order/:keranjang_id", user.UserGetShipping)
-	userGroup.POST("/postshipping/order/:keranjang_id", user.UserPostShipping)
+	userGroup.POST("/postcod/order/:keranjang_id", user.UserCreateOrderWithCod)
+	//userGroup.GET("/getshipping/order/:keranjang_id", user.UserGetShipping)
+	userGroup.POST("/postshipping/order/:keranjang_id", user.UserCreateOrderWithShipping)
 
 	//admin routes
 	adminGroup := e.Group("/admin")

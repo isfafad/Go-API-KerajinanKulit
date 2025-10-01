@@ -5,22 +5,18 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="1bef77e4-ca6e-4033-bec1-94d8950cc010" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/controller/user/userPostCod.go" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/controller/user/UserCreateOrderWithShipping.go" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/controller/user/userCreateOrderWithCod.go" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/controller/user/UserPostShipping.go" beforeDir="false" afterPath="$PROJECT_DIR$/controller/user/UserPostShipping.go" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/models/Chat.go" beforeDir="false" afterPath="$PROJECT_DIR$/models/Chat.go" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/models/DTO/userRequest.go" beforeDir="false" afterPath="$PROJECT_DIR$/models/DTO/userRequest.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/controller/user/UserPostShipping.go" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/controller/user/userGetShipping.go" beforeDir="false" afterPath="$PROJECT_DIR$/controller/user/userGetShipping.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/controller/user/userPostCod.go" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/models/DeviceToken.go" beforeDir="false" afterPath="$PROJECT_DIR$/models/DeviceToken.go" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/models/ItemKeranjang.go" beforeDir="false" afterPath="$PROJECT_DIR$/models/ItemKeranjang.go" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/models/ItemPesanan.go" beforeDir="false" afterPath="$PROJECT_DIR$/models/ItemPesanan.go" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/models/ItemPesananSelesai.go" beforeDir="false" afterPath="$PROJECT_DIR$/models/ItemPesananSelesai.go" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/models/Keranjang.go" beforeDir="false" afterPath="$PROJECT_DIR$/models/Keranjang.go" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/models/Livechat.go" beforeDir="false" afterPath="$PROJECT_DIR$/models/Livechat.go" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/models/OngkosKirim.go" beforeDir="false" afterPath="$PROJECT_DIR$/models/OngkosKirim.go" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/models/Pesanan.go" beforeDir="false" afterPath="$PROJECT_DIR$/models/Pesanan.go" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/models/Produk.go" beforeDir="false" afterPath="$PROJECT_DIR$/models/Produk.go" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/models/RiwayatPesanan.go" beforeDir="false" afterPath="$PROJECT_DIR$/models/RiwayatPesanan.go" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/models/User.go" beforeDir="false" afterPath="$PROJECT_DIR$/models/User.go" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/routes/api.go" beforeDir="false" afterPath="$PROJECT_DIR$/routes/api.go" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
