@@ -1,5 +1,16 @@
 package user
 
+import (
+	"app/config"
+	"app/models"
+	"app/utils"
+	"errors"
+	"github.com/labstack/echo/v4"
+	"gorm.io/gorm"
+	"net/http"
+	"strconv"
+)
+
 //func UserGetShipping(c echo.Context) error {
 //	userID := c.Get("user_id").(uint)
 //
@@ -63,3 +74,47 @@ package user
 //
 //	return c.JSON(http.StatusOK, utils.SuccessResponse("Successfully retrieved user shipping", shippingResponse))
 //}
+
+func UserGetShipping(c echo.Context) error {
+	userID := c.Get("user_id").(uint)
+
+	keranjangIDStr := c.Param("keranjang_id")
+	if keranjangIDStr == "" {
+		return c.JSON(http.StatusBadRequest, utils.ErrorResponse("Keranjang ID is required"))
+	}
+
+	keranjangID, err := strconv.Atoi(keranjangIDStr)
+	if err != nil {
+		return c.JSON(http.StatusBadRequest, utils.ErrorResponse("Invalid keranjang ID, must be a number"))
+	}
+
+	// Pastikan keranjang milik user
+	var keranjang models.Keranjang
+	if err := config.DB.Where("id = ? AND user_id = ?", keranjangID, userID).First(&keranjang).Error; err != nil {
+		if errors.Is(err, gorm.ErrRecordNotFound) {
+			return c.JSON(http.StatusNotFound, utils.ErrorResponse("Keranjang not found or not owned by you"))
+		}
+		return c.JSON(http.StatusInternalServerError, utils.ErrorResponse("Failed to load keranjang"))
+	}
+
+	// Ambil semua item keranjang
+	var cartItems []models.ItemKeranjang
+	if err := config.DB.Where("keranjang_id = ?", keranjang.ID).Preload("Produk").Find(&cartItems).Error; err != nil {
+		return c.JSON(http.StatusInternalServerError, utils.ErrorResponse("Failed to load cart items"))
+	}
+	if len(cartItems) == 0 {
+		return c.JSON(http.StatusBadRequest, utils.ErrorResponse("Cart is empty"))
+	}
+
+	// Hitung total barang
+	var totalBarang int64
+	for _, item := range cartItems {
+		totalBarang += int64(item.JumlahItem) * item.Produk.Harga
+	}
+
+	// Cukup kembalikan data yang dibutuhkan untuk estimasi ongkir
+	return c.JSON(http.StatusOK, utils.SuccessResponse("Shipping data retrieved", map[string]interface{}{
+		"jumlah_berat": keranjang.JumlahBerat, // dalam gram
+		"subtotal":     totalBarang,
+	}))
+}

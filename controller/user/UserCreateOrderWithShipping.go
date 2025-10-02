@@ -190,6 +190,12 @@ func UserCreateOrderWithShipping(c echo.Context) error {
 		return c.JSON(http.StatusBadRequest, utils.ErrorResponse("Cart is empty"))
 	}
 
+	// Hitung total barang
+	var totalBarang int64
+	for _, item := range cartItems {
+		totalBarang += int64(item.JumlahItem) * item.Produk.Harga
+	}
+
 	// Buat entri ongkos kirim (per pesanan, bukan per user)
 	ongkosKirim := models.OngkosKirim{
 		UserID:        userID,
@@ -201,12 +207,6 @@ func UserCreateOrderWithShipping(c echo.Context) error {
 	}
 	if err := config.DB.Create(&ongkosKirim).Error; err != nil {
 		return c.JSON(http.StatusInternalServerError, utils.ErrorResponse("Failed to save shipping info"))
-	}
-
-	// Hitung total barang
-	var totalBarang int64
-	for _, item := range cartItems {
-		totalBarang += int64(item.JumlahItem) * item.Produk.Harga
 	}
 
 	// Buat pesanan
