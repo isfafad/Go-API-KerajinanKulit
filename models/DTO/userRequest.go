@@ -13,6 +13,12 @@ type LoginRequest struct {
 	Password string `json:"password" form:"password"`
 }
 
+type UserChangePasswordRequest struct {
+	OldPassword     string `json:"old_password" validate:"required,min=6"`
+	NewPassword     string `json:"new_password" validate:"required,min=6"`
+	ConfirmPassword string `json:"confirm_password" validate:"required,min=6"`
+}
+
 type UserAddOrUpdateCartItemRequest struct {
 	ProductID int  `json:"product_id" validate:"required"`
 	Quantity  uint `json:"quantity" validate:"required,min=1"`

@@ -27,6 +27,8 @@ func Init() *echo.Echo {
 	//user routes
 	userGroup := e.Group("/user")
 	userGroup.Use(middleware.AuthorizationUser)
+	userGroup.GET("/getprofile", user.UserGetProfile)
+	userGroup.POST("/getprofile/changepassword", user.UserChangePassword)
 	userGroup.GET("/getallproduct", user.UserGetAllProduct)
 	userGroup.GET("/getdetailproduct/:id", user.UserGetDetailProduct)
 	userGroup.POST("/postaddcart/items", user.UserPostAddOrUpdateCartItem)
@@ -35,6 +37,9 @@ func Init() *echo.Echo {
 	userGroup.POST("/postcod/order/:keranjang_id", user.UserCreateOrderWithCod)
 	userGroup.GET("/getshipping/order/:keranjang_id", user.UserGetShipping)
 	userGroup.POST("/postshipping/order/:keranjang_id", user.UserCreateOrderWithShipping)
+	userGroup.GET("/getalluser/order", user.UserGetAllOrder)
+	userGroup.GET("/get/order/proofoftransfer/:order_id", user.UserGetProofOfPayment)
+	userGroup.POST("/post/order/proofoftransfer/:order_id", user.UserUploadProofOfPayment)
 
 	//admin routes
 	adminGroup := e.Group("/admin")

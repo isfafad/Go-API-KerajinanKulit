@@ -10,6 +10,13 @@ type UserRegisterResponse struct {
 	Username string `json:"username"`
 }
 
+type UserProfileResponse struct {
+	Email    string `json:"email"`
+	Username string `json:"username"`
+	FullName string `json:"full_name"`
+	NoHP     string `json:"no_hp"`
+	Password string `json:"password"`
+}
 type UserGetAllProductsResponse struct {
 	Nama   string `json:"nama"`
 	Gambar string `json:"gambar"`
@@ -59,4 +66,27 @@ type TWTCResponse struct {
 	ID             uint  `json:"id"`
 	TotalSementara int64 `json:"total_sementara"`
 	JumlahBerat    int   `json:"jumlah_berat"`
+}
+
+type UserAllOrdersResponse struct {
+	ID               uint                       `json:"id"`
+	Date             string                     `json:"date"`
+	Name             string                     `json:"name"`
+	NoHp             string                     `json:"no_hp"`
+	MetodePembayaran string                     `json:"metode_pembayaran"`
+	TotalOngkir      int64                      `json:"total_ongkir"`
+	TotalBayar       int64                      `json:"total_bayar"`
+	ItemPesanan      []ItemPesananOrderResponse `json:"item_pesanan"`
+}
+
+type ItemPesananOrderResponse struct {
+	Name        string `json:"name"`
+	Jumlah      uint   `json:"jumlah"`
+	HargaSatuan int64  `json:"harga_satuan"`
+}
+
+type UserOrderForProofResponse struct {
+	Tanggal    string `json:"tanggal"`
+	Fullname   string `json:"fullname"`
+	TotalHarga int64  `json:"total_bayar"`
 }
