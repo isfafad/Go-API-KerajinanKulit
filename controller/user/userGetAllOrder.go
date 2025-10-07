@@ -61,11 +61,11 @@ func UserGetAllOrder(c echo.Context) error {
 
 	for _, pesanan := range all_pesanan {
 		// Buat slice untuk item pesanan
-		var itemResponses []DTO.ItemPesananOrderResponse
+		var itemResponses []DTO.ItemOrderResponse
 
 		// Loop melalui setiap item pesanan
 		for _, item := range pesanan.ItemPesanan {
-			itemResponses = append(itemResponses, DTO.ItemPesananOrderResponse{
+			itemResponses = append(itemResponses, DTO.ItemOrderResponse{
 				Name:        item.Produk.Nama,
 				Jumlah:      item.Jumlah,
 				HargaSatuan: item.HargaSatuan,
@@ -81,7 +81,7 @@ func UserGetAllOrder(c echo.Context) error {
 			MetodePembayaran: pesanan.MetodePembayaran,
 			TotalOngkir:      pesanan.TotalOngkir,
 			TotalBayar:       pesanan.TotalBayar,
-			ItemPesanan:      itemResponses, // Ini harus menjadi slice, bukan satu objek
+			ItemPesanan:      itemResponses,
 		}
 
 		// Tambahkan response ke slice

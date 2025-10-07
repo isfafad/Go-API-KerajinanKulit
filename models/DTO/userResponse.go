@@ -69,17 +69,17 @@ type TWTCResponse struct {
 }
 
 type UserAllOrdersResponse struct {
-	ID               uint                       `json:"id"`
-	Date             string                     `json:"date"`
-	Name             string                     `json:"name"`
-	NoHp             string                     `json:"no_hp"`
-	MetodePembayaran string                     `json:"metode_pembayaran"`
-	TotalOngkir      int64                      `json:"total_ongkir"`
-	TotalBayar       int64                      `json:"total_bayar"`
-	ItemPesanan      []ItemPesananOrderResponse `json:"item_pesanan"`
+	ID               uint                `json:"id"`
+	Date             string              `json:"date"`
+	Name             string              `json:"name"`
+	NoHp             string              `json:"no_hp"`
+	MetodePembayaran string              `json:"metode_pembayaran"`
+	TotalOngkir      int64               `json:"total_ongkir"`
+	TotalBayar       int64               `json:"total_bayar"`
+	ItemPesanan      []ItemOrderResponse `json:"item_pesanan"`
 }
 
-type ItemPesananOrderResponse struct {
+type ItemOrderResponse struct {
 	Name        string `json:"name"`
 	Jumlah      uint   `json:"jumlah"`
 	HargaSatuan int64  `json:"harga_satuan"`

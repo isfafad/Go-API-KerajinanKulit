@@ -48,6 +48,8 @@ func Init() *echo.Echo {
 	adminGroup.POST("/addproduct", admin.AdminAddProduct)
 	adminGroup.PUT("/updateproduct/:id", admin.AdminUpdateProduct)
 	adminGroup.DELETE("/deleteproduct/:id", admin.AdminDeleteProduct)
+	adminGroup.GET("/getincoming/order", admin.AdminGetIncomingAllOrder)
+	adminGroup.GET("/getincoming/order/:order_id", admin.AdminGetProofOfPayment)
 
 	return e
 }
