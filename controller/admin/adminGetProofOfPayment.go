@@ -18,7 +18,7 @@ func AdminGetProofOfPayment(c echo.Context) error {
 
 	orderID, err := strconv.Atoi(orderIDStr)
 	if err != nil {
-		return c.JSON(http.StatusBadRequest, utils.ErrorResponse("Invalid order ID, must be a number"))
+		return c.JSON(http.StatusBadRequest, utils.ErrorResponse("Invalid, Order ID must be a number"))
 	}
 
 	var pesanan models.Pesanan

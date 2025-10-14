@@ -54,5 +54,6 @@ func Init() *echo.Echo {
 	adminGroup.GET("/getincoming/order/getgivestatus/:order_id", admin.AdminGetStatusOrder)
 	adminGroup.POST("/getincoming/order/createstatus/:order_id", admin.AdminCreateStatusOrder)
 	adminGroup.GET("/gethistory/order", admin.AdminGetHistoryOrder)
+	adminGroup.GET("/gethistory/order/getreceipt/:history_id", admin.AdminGetReceipt)
 	return e
 }
