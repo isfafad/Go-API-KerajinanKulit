@@ -42,3 +42,29 @@ type AdminOrderForProofResponse struct {
 	TotalHarga    int64  `json:"total_bayar"`
 	BuktiTransfer string `json:"bukti_transfer"`
 }
+
+type AdminOrderGiveResponse struct {
+	ID       uint   `json:"id"`
+	Tanggal  string `json:"tanggal"`
+	Fullname string `json:"fullname"`
+}
+
+type AdminGetHistoryOrderResponse struct {
+	ID uint `json:"id"`
+	//IDPesanan        uint                        `json:"id_pesanan"`
+	Date               string                     `json:"date"`
+	Name               string                     `json:"name"`
+	NoHp               string                     `json:"no_hp"`
+	MetodePembayaran   string                     `json:"metode_pembayaran"`
+	TotalOngkir        int64                      `json:"total_ongkir"`
+	TotalBayar         int64                      `json:"total_bayar"`
+	TotalBarang        int64                      `json:"total_barang"`
+	Alamat             string                     `json:"alamat"`
+	ItemPesananSelesai []ItemHistoryOrderResponse `json:"item_pesanan_selesai"`
+}
+
+type ItemHistoryOrderResponse struct {
+	Name        string `json:"name"`
+	Jumlah      uint   `json:"jumlah"`
+	HargaSatuan int64  `json:"harga_satuan"`
+}

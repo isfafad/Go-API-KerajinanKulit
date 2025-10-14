@@ -16,9 +16,11 @@ type RiwayatPesanan struct {
 	UpdatedAt        time.Time `gorm:"autoCreateTime"`
 
 	UserIDAsAdmin uint  `gorm:"column:user_id_as_admin"`
+	UserIDAsUser  uint  `gorm:"column:user_id_as_user"`
 	OngkirID      *uint `gorm:"column:ongkir_id"`
 
-	User               User                 `gorm:"foreignKey:UserIDAsAdmin"`
+	UserCustomer       User                 `gorm:"foreignKey:UserIDAsUser;references:ID;constraint:OnUpdate:CASCADE,OnDelete:SET NULL"`
+	UserAdmin          User                 `gorm:"foreignKey:UserIDAsAdmin;references:ID;constraint:OnUpdate:CASCADE,OnDelete:SET NULL"`
 	OngkosKirim        OngkosKirim          `gorm:"foreignKey:OngkirID"`
 	ItemPesananSelesai []ItemPesananSelesai `gorm:"foreignKey:RiwayatPesananID"`
 }

@@ -9,3 +9,7 @@ type AdminAddOrUpdateProductRequest struct {
 	Harga      int64  `json:"harga" form:"harga"`
 	KategoriID uint   `json:"kategori_id" form:"kategori_id"`
 }
+
+type AdminCreateStatusOrderRequest struct {
+	Status string `json:"status" form:"status"`
+}

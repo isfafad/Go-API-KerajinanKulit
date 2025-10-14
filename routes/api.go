@@ -49,7 +49,10 @@ func Init() *echo.Echo {
 	adminGroup.PUT("/updateproduct/:id", admin.AdminUpdateProduct)
 	adminGroup.DELETE("/deleteproduct/:id", admin.AdminDeleteProduct)
 	adminGroup.GET("/getincoming/order", admin.AdminGetIncomingAllOrder)
-	adminGroup.GET("/getincoming/order/:order_id", admin.AdminGetProofOfPayment)
-
+	adminGroup.GET("/getincoming/order/getproof/:order_id", admin.AdminGetProofOfPayment)
+	adminGroup.GET("/getincoming/order/givestatus/:order_id", admin.AdminGetStatusOrder)
+	adminGroup.GET("/getincoming/order/getgivestatus/:order_id", admin.AdminGetStatusOrder)
+	adminGroup.POST("/getincoming/order/createstatus/:order_id", admin.AdminCreateStatusOrder)
+	adminGroup.GET("/gethistory/order", admin.AdminGetHistoryOrder)
 	return e
 }
