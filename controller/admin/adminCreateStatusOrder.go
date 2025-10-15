@@ -152,6 +152,7 @@ func AdminCreateStatusOrder(c echo.Context) error {
 		UserIDAsAdmin:    adminID,
 		UserIDAsUser:     pesanan.UserID,
 		OngkirID:         pesanan.OngkirID,
+		PesananID:        pesanan.ID,
 	}
 
 	// Simpan riwayat pesanan
@@ -186,10 +187,11 @@ func AdminCreateStatusOrder(c echo.Context) error {
 		return c.JSON(http.StatusInternalServerError, utils.ErrorResponse("Failed to delete old order items"))
 	}
 
-	// HAPUS pesanan lama
-	if err := tx.Delete(&pesanan).Error; err != nil {
+	// UPDATE status pesanan jadi "moved_to_history"
+	pesanan.Status = "moved_to_history"
+	if err := tx.Save(&pesanan).Error; err != nil {
 		tx.Rollback()
-		return c.JSON(http.StatusInternalServerError, utils.ErrorResponse("Failed to delete old order"))
+		return c.JSON(http.StatusInternalServerError, utils.ErrorResponse("Failed to update order status"))
 	}
 
 	// Commit transaksi
@@ -197,5 +199,7 @@ func AdminCreateStatusOrder(c echo.Context) error {
 		return c.JSON(http.StatusInternalServerError, utils.ErrorResponse("Failed to commit transaction"))
 	}
 
-	return c.JSON(http.StatusOK, utils.SuccessResponse("Order status updated and moved to history", nil))
+	return c.JSON(http.StatusOK, utils.SuccessResponse("Order status updated and moved to history", map[string]interface{}{
+		"riwayat_id": riwayatPesanan.ID,
+	}))
 }

@@ -18,6 +18,7 @@ type RiwayatPesanan struct {
 	UserIDAsAdmin uint  `gorm:"column:user_id_as_admin"`
 	UserIDAsUser  uint  `gorm:"column:user_id_as_user"`
 	OngkirID      *uint `gorm:"column:ongkir_id"`
+	PesananID     uint  `gorm:"column:pesanan_id;not null"`
 
 	UserCustomer       User                 `gorm:"foreignKey:UserIDAsUser;references:ID;constraint:OnUpdate:CASCADE,OnDelete:SET NULL"`
 	UserAdmin          User                 `gorm:"foreignKey:UserIDAsAdmin;references:ID;constraint:OnUpdate:CASCADE,OnDelete:SET NULL"`
