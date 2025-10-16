@@ -79,7 +79,7 @@ func AdminAddProduct(c echo.Context) error {
 	produkDB := &models.Produk{
 		Nama:       addProductRequest.Nama,
 		Deskripsi:  addProductRequest.Deskripsi,
-		Stok:       addProductRequest.Stok,
+		StokTotal:  addProductRequest.Stok,
 		BeratGram:  addProductRequest.BeratGram,
 		Gambar:     gambarPath,
 		Harga:      addProductRequest.Harga,
@@ -93,7 +93,7 @@ func AdminAddProduct(c echo.Context) error {
 	response := DTO.AdminAddOrUpdateProductResponse{
 		Nama:       produkDB.Nama,
 		Harga:      produkDB.Harga,
-		Stok:       produkDB.Stok,
+		Stok:       produkDB.StokTotal,
 		KategoriID: produkDB.KategoriID,
 	}
 

@@ -18,6 +18,16 @@ type AdminGetAllProductsResponse struct {
 	Harga  int64  `json:"harga"`
 }
 
+type AdminGetUpdateProductResponse struct {
+	Nama       string `json:"nama"`
+	Deskripsi  string `json:"deskripsi"`
+	Stok       int32  `json:"stok"`
+	BeratGram  int    `json:"berat_gram"`
+	Gambar     string `json:"gambar"`
+	Harga      int64  `json:"harga"`
+	KategoriID uint   `json:"kategori_id"`
+}
+
 type AdminGetIncomingAllOrdersResponse struct {
 	ID               uint                        `json:"id"`
 	Date             string                      `json:"date"`

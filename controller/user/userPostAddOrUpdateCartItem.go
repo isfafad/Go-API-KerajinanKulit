@@ -82,16 +82,6 @@ func UserPostAddOrUpdateCartItem(c echo.Context) error {
 		return c.JSON(http.StatusInternalServerError, utils.ErrorResponse("Failed to update cart totals"))
 	}
 
-	// Preload items + produk untuk response
-
-	//config.DB.Preload("Items.Produk").Where("id = ?", keranjang.ID).First(&keranjang)
-	//
-	//return c.JSON(200, map[string]interface{}{
-	//	"success": true,
-	//	"message": "Cart updated",
-	//	"cart":    keranjang,
-	//})
-
 	// Ambil ulang keranjang dengan relasi Items dan Produk
 	var updatedCart models.Keranjang
 	if err := config.DB.Preload("Items.Produk").Where("id = ?", keranjang.ID).First(&updatedCart).Error; err != nil {
