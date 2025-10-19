@@ -6,18 +6,16 @@ import (
 )
 
 type Produk struct {
-	ID            uint           `gorm:"primaryKey"`
-	Nama          string         `gorm:"not null"`
-	Deskripsi     string         `gorm:"type:text"`
-	StokTotal     int32          `gorm:"column:stok_total"`
-	StokReserved  int32          `gorm:"column:stok_reserved"`
-	StokAvailable int32          `gorm:"column:stok_available"`
-	BeratGram     int            `gorm:"column:berat_gram"`
-	Gambar        string         `gorm:"type:varchar(255)"`
-	Harga         int64          `gorm:"column:harga"`
-	CreatedAt     time.Time      `gorm:"autoCreateTime"`
-	UpdatedAt     time.Time      `gorm:"autoCreateTime"`
-	DeletedAt     gorm.DeletedAt `gorm:"index"`
+	ID        uint           `gorm:"primaryKey"`
+	Nama      string         `gorm:"not null"`
+	Deskripsi string         `gorm:"type:text"`
+	Stok      int            `gorm:"column:stok;not null;default:0"`
+	BeratGram int            `gorm:"column:berat_gram"`
+	Gambar    string         `gorm:"type:varchar(255)"`
+	Harga     int64          `gorm:"column:harga"`
+	CreatedAt time.Time      `gorm:"autoCreateTime"`
+	UpdatedAt time.Time      `gorm:"autoCreateTime"`
+	DeletedAt gorm.DeletedAt `gorm:"index"`
 
 	KategoriID uint `gorm:"column:kategori_id"`
 

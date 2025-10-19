@@ -4,7 +4,7 @@ import "time"
 
 type ItemPesananSelesai struct {
 	ID          uint      `gorm:"primaryKey"`
-	Jumlah      uint      `gorm:"not null"`
+	Jumlah      int       `gorm:"not null"`
 	HargaSatuan int64     `gorm:"not null"`
 	Subtotal    int64     `gorm:"not null"`
 	CreatedAt   time.Time `gorm:"autoCreateTime"`

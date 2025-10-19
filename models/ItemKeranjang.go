@@ -4,7 +4,7 @@ import "time"
 
 type ItemKeranjang struct {
 	ID         uint      `gorm:"primaryKey"`
-	JumlahItem uint      `gorm:"column:jumlah_item"`
+	JumlahItem int       `gorm:"column:jumlah_item"`
 	CreatedAt  time.Time `gorm:"autoCreateTime"`
 	UpdatedAt  time.Time `gorm:"autoCreateTime"`
 

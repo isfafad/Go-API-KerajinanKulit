@@ -3,7 +3,7 @@ package DTO
 type AdminAddOrUpdateProductRequest struct {
 	Nama       string `json:"nama" form:"nama"`
 	Deskripsi  string `json:"deskripsi" form:"deskripsi"`
-	Stok       int32  `json:"stok" form:"stok"`
+	Stok       int    `json:"stok" form:"stok"`
 	BeratGram  int    `json:"berat_gram" form:"berat_gram"`
 	Gambar     string `json:"gambar" form:"gambar"`
 	Harga      int64  `json:"harga" form:"harga"`

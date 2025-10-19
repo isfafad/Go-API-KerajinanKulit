@@ -7,10 +7,10 @@ type RiwayatPesanan struct {
 	TotalBarang      int64     `gorm:"column:total_barang"`
 	TotalOngkir      int64     `gorm:"column:total_ongkir"`
 	TotalBayar       int64     `gorm:"column:total_bayar"`
-	MetodePembayaran string    `gorm:"type:varchar(20);not null;default:'belumditentukan'"`
+	MetodePembayaran string    `gorm:"type:varchar(255);not null;default:'belumditentukan'"`
 	BuktiTransfer    string    `gorm:"column:bukti_transfer;type:varchar(255)"`
-	Status           string    `gorm:"type:varchar(20);not null;default:'pending'"`
-	NoResi           string    `gorm:"column:no_resi;type:varchar(100)"`
+	Status           string    `gorm:"type:varchar(255);not null;default:'pending'"`
+	NoResi           string    `gorm:"column:no_resi;type:varchar(255)"`
 	FotoResi         string    `gorm:"column:foto_resi;type:varchar(255)"`
 	CreatedAt        time.Time `gorm:"autoCreateTime"`
 	UpdatedAt        time.Time `gorm:"autoCreateTime"`

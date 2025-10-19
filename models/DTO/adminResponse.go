@@ -8,7 +8,7 @@ type AdminLoginResponse struct {
 type AdminAddOrUpdateProductResponse struct {
 	Nama       string `json:"nama" form:"nama"`
 	Harga      int64  `json:"harga" form:"harga"`
-	Stok       int32  `json:"stok" form:"stok"`
+	Stok       int    `json:"stok" form:"stok"`
 	KategoriID uint   `json:"kategori_id" form:"kategori_id"`
 }
 
@@ -21,7 +21,7 @@ type AdminGetAllProductsResponse struct {
 type AdminGetUpdateProductResponse struct {
 	Nama       string `json:"nama"`
 	Deskripsi  string `json:"deskripsi"`
-	Stok       int32  `json:"stok"`
+	Stok       int    `json:"stok"`
 	BeratGram  int    `json:"berat_gram"`
 	Gambar     string `json:"gambar"`
 	Harga      int64  `json:"harga"`
@@ -42,7 +42,7 @@ type AdminGetIncomingAllOrdersResponse struct {
 
 type ItemIncomingOrderResponse struct {
 	Name        string `json:"name"`
-	Jumlah      uint   `json:"jumlah"`
+	Jumlah      int    `json:"jumlah"`
 	HargaSatuan int64  `json:"harga_satuan"`
 }
 
@@ -75,6 +75,6 @@ type AdminGetHistoryOrderResponse struct {
 
 type ItemHistoryOrderResponse struct {
 	Name        string `json:"name"`
-	Jumlah      uint   `json:"jumlah"`
+	Jumlah      int    `json:"jumlah"`
 	HargaSatuan int64  `json:"harga_satuan"`
 }

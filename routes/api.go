@@ -31,7 +31,7 @@ func Init() *echo.Echo {
 	userGroup.POST("/getprofile/changepassword", user.UserChangePassword)
 	userGroup.GET("/getallproduct", user.UserGetAllProduct)
 	userGroup.GET("/getdetailproduct/:id", user.UserGetDetailProduct)
-	userGroup.POST("/postaddcart/items", user.UserPostAddOrUpdateCartItem2)
+	userGroup.POST("/postaddcart/items", user.UserPostAddOrUpdateCartItem)
 	userGroup.GET("/getcart/items", user.UserGetCart)
 	userGroup.DELETE("/deletecart/items/:product_id", user.UserDeleteCartItem)
 	userGroup.POST("/postcod/order/:keranjang_id", user.UserCreateOrderWithCod)

@@ -20,8 +20,8 @@ type UserChangePasswordRequest struct {
 }
 
 type UserAddOrUpdateCartItemRequest struct {
-	ProductID int  `json:"product_id" validate:"required"`
-	Quantity  uint `json:"quantity" validate:"required,min=1"`
+	ProductID uint `json:"product_id" validate:"required"`
+	Quantity  int  `json:"quantity" validate:"required,min=1"`
 }
 
 type UserAddShippingRequest struct {

@@ -6,12 +6,14 @@ import (
 	"app/models/DTO"
 	"app/utils"
 	"errors"
+	"fmt"
 	"github.com/labstack/echo/v4"
 	"gorm.io/gorm"
 	"net/http"
 )
 
 func UserPostAddOrUpdateCartItem(c echo.Context) error {
+
 	userID := c.Get("user_id").(uint) // dari middleware auth
 	var produkReq DTO.UserAddOrUpdateCartItemRequest
 
@@ -19,7 +21,12 @@ func UserPostAddOrUpdateCartItem(c echo.Context) error {
 		return c.JSON(http.StatusBadRequest, utils.ErrorResponse("Invalid request, Product ID must be a number and minimum quantity is 1"))
 	}
 
-	// Cari keranjang
+	// Validasi Quantity
+	if produkReq.Quantity <= 0 {
+		return c.JSON(http.StatusBadRequest, utils.ErrorResponse("Quantity must be at least 1"))
+	}
+
+	// Cari atau buat keranjang
 	var keranjang models.Keranjang
 	if err := config.DB.Where("user_id = ?", userID).First(&keranjang).Error; err != nil {
 		if errors.Is(err, gorm.ErrRecordNotFound) {
@@ -38,26 +45,32 @@ func UserPostAddOrUpdateCartItem(c echo.Context) error {
 
 	// Cari item
 	var item models.ItemKeranjang
-	if err := config.DB.Where("keranjang_id = ? AND produk_id = ?", keranjang.ID, produkReq.ProductID).First(&item).Error; err != nil {
-		if errors.Is(err, gorm.ErrRecordNotFound) {
-			// Buat baru
-			item = models.ItemKeranjang{
-				KeranjangID: keranjang.ID,
-				ProdukID:    uint(produkReq.ProductID),
-				JumlahItem:  produkReq.Quantity,
-			}
-			if err := config.DB.Create(&item).Error; err != nil {
-				return c.JSON(http.StatusInternalServerError, utils.ErrorResponse("Failed to add item"))
-			}
-		} else {
-			return c.JSON(http.StatusInternalServerError, utils.ErrorResponse("Database error"))
+	err := config.DB.Where("keranjang_id = ? AND produk_id = ?", keranjang.ID, produkReq.ProductID).First(&item).Error
+	if errors.Is(err, gorm.ErrRecordNotFound) {
+		// Buat baru jika item belum ada
+		item = models.ItemKeranjang{
+			KeranjangID: keranjang.ID,
+			ProdukID:    produkReq.ProductID,
+			JumlahItem:  produkReq.Quantity,
 		}
+		if err := config.DB.Create(&item).Error; err != nil {
+			return c.JSON(http.StatusInternalServerError, utils.ErrorResponse("Failed to add item"))
+		}
+	} else if err != nil {
+		// Error database lainnya
+		return c.JSON(http.StatusInternalServerError, utils.ErrorResponse("Database error"))
 	} else {
-		// Update jumlah
-		item.JumlahItem += produkReq.Quantity
+		// Item sudah ada → ganti jumlahnya (replace)
+		oldQty := item.JumlahItem
+		item.JumlahItem = produkReq.Quantity
+
+		fmt.Printf("[DEBUG] Updating item %d: old=%d, new=%d\n", item.ID, oldQty, item.JumlahItem)
+
 		if item.JumlahItem <= 0 {
-			config.DB.Delete(&item)
-			// Kalau mau hapus item, lanjut ke hitung ulang
+			// hapus item jika quantity <= 0
+			if err := config.DB.Delete(&item).Error; err != nil {
+				return c.JSON(http.StatusInternalServerError, utils.ErrorResponse("Failed to delete item"))
+			}
 		} else {
 			if err := config.DB.Save(&item).Error; err != nil {
 				return c.JSON(http.StatusInternalServerError, utils.ErrorResponse("Failed to update item"))
@@ -114,5 +127,4 @@ func UserPostAddOrUpdateCartItem(c echo.Context) error {
 	}
 
 	return c.JSON(http.StatusOK, utils.SuccessResponse("Cart updated", cartResponse))
-
 }

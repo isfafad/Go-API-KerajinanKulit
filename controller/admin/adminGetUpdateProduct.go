@@ -29,7 +29,7 @@ func AdminGetUpdateProduct(c echo.Context) error {
 	response := DTO.AdminGetUpdateProductResponse{
 		Nama:       produk.Nama,
 		Deskripsi:  produk.Deskripsi,
-		Stok:       produk.StokTotal,
+		Stok:       produk.Stok,
 		BeratGram:  produk.BeratGram,
 		Gambar:     produk.Gambar,
 		Harga:      produk.Harga,

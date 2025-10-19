@@ -36,7 +36,7 @@ type UserGetCartResponse struct {
 type CartItemResponse struct {
 	ID          uint                `json:"id"`
 	ProdukID    uint                `json:"produk_id"`
-	JumlahItem  uint                `json:"jumlah_item"`
+	JumlahItem  int                 `json:"jumlah_item"`
 	KeranjangID uint                `json:"keranjang_id"`
 	Produk      CartProductResponse `json:"produk"`
 }
@@ -81,7 +81,7 @@ type UserAllOrdersResponse struct {
 
 type ItemOrderResponse struct {
 	Name        string `json:"name"`
-	Jumlah      uint   `json:"jumlah"`
+	Jumlah      int    `json:"jumlah"`
 	HargaSatuan int64  `json:"harga_satuan"`
 }
 

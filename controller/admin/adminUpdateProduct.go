@@ -136,7 +136,7 @@ func AdminUpdateProduct(c echo.Context) error {
 	response := DTO.AdminAddOrUpdateProductResponse{
 		Nama:       produkDB.Nama,
 		Harga:      produkDB.Harga,
-		Stok:       produkDB.StokTotal,
+		Stok:       produkDB.Stok,
 		KategoriID: produkDB.KategoriID,
 	}
 

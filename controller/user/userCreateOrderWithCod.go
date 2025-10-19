@@ -116,9 +116,21 @@ func UserCreateOrderWithCod(c echo.Context) error {
 		return c.JSON(http.StatusBadRequest, utils.ErrorResponse("Invalid keranjang ID, must be a number"))
 	}
 
+	// Transaction
+	tx := config.DB.Begin()
+	if tx.Error != nil {
+		return c.JSON(http.StatusInternalServerError, utils.ErrorResponse("Transaction failed"))
+	}
+	defer func() {
+		if r := recover(); r != nil {
+			tx.Rollback()
+		}
+	}()
+
 	// Pastikan keranjang milik user ini
 	var keranjang models.Keranjang
-	if err := config.DB.Where("id = ? AND user_id = ?", keranjangID, userID).First(&keranjang).Error; err != nil {
+	if err := tx.Where("id = ? AND user_id = ?", keranjangID, userID).First(&keranjang).Error; err != nil {
+		tx.Rollback()
 		if errors.Is(err, gorm.ErrRecordNotFound) {
 			return c.JSON(http.StatusNotFound, utils.ErrorResponse("Keranjang not found or not owned by you"))
 		}
@@ -127,11 +139,13 @@ func UserCreateOrderWithCod(c echo.Context) error {
 
 	// Ambil semua item di keranjang
 	var cartItems []models.ItemKeranjang
-	if err := config.DB.Where("keranjang_id = ?", keranjang.ID).Preload("Produk").Find(&cartItems).Error; err != nil {
+	if err := tx.Where("keranjang_id = ?", keranjang.ID).Find(&cartItems).Error; err != nil {
+		tx.Rollback()
 		return c.JSON(http.StatusInternalServerError, utils.ErrorResponse("Failed to load cart items"))
 	}
 
 	if len(cartItems) == 0 {
+		tx.Rollback()
 		return c.JSON(http.StatusBadRequest, utils.ErrorResponse("Cart is empty"))
 	}
 
@@ -140,13 +154,15 @@ func UserCreateOrderWithCod(c echo.Context) error {
 		UserID:           userID,
 		OngkirID:         nil,
 		MetodePembayaran: "cod",
-		Status:           "proses",
+		Status:           "menunggu_pertemuan_janji",
 		TotalBarang:      0,
 		TotalOngkir:      0,
 		TotalBayar:       0,
 	}
 
-	if err := config.DB.Create(&pesanan).Error; err != nil {
+	if err := tx.Create(&pesanan).Error; err != nil {
+		tx.Rollback()
+		log.Printf("ERROR CREATE PESANAN: %v", err)
 		return c.JSON(http.StatusInternalServerError, utils.ErrorResponse("Failed to create order"))
 	}
 
@@ -154,21 +170,48 @@ func UserCreateOrderWithCod(c echo.Context) error {
 	var totalBarang int64
 	var itemPesananList []models.ItemPesanan
 
+	// Proses setiap item
 	for _, cartItem := range cartItems {
-		subtotal := int64(cartItem.JumlahItem) * cartItem.Produk.Harga
+		// LOCK produk ini untuk update agar menghindari race condition
+		var produk models.Produk
+		if err := tx.Set("gorm:query_option", "FOR UPDATE").
+			Where("id = ?", cartItem.ProdukID).
+			First(&produk).Error; err != nil {
+			tx.Rollback()
+			if errors.Is(err, gorm.ErrRecordNotFound) {
+				return c.JSON(http.StatusBadRequest, utils.ErrorResponse("Product not found"))
+			}
+			return c.JSON(http.StatusInternalServerError, utils.ErrorResponse("Failed to load product"))
+		}
+
+		// Validasi stok
+		if produk.Stok < int(cartItem.JumlahItem) {
+			tx.Rollback()
+			return c.JSON(http.StatusBadRequest, utils.ErrorResponse("Insufficient stock for product: "+produk.Nama))
+		}
+
+		//Kurangi stok
+		produk.Stok -= int(cartItem.JumlahItem)
+		if err := tx.Save(&produk).Error; err != nil {
+			tx.Rollback()
+			return c.JSON(http.StatusInternalServerError, utils.ErrorResponse("Failed to update stock"))
+		}
+
+		subtotal := int64(cartItem.JumlahItem) * produk.Harga
 		totalBarang += subtotal
 
 		itemPesananList = append(itemPesananList, models.ItemPesanan{
 			PesananID:   pesanan.ID,
 			ProdukID:    cartItem.ProdukID,
 			Jumlah:      cartItem.JumlahItem,
-			HargaSatuan: cartItem.Produk.Harga,
+			HargaSatuan: produk.Harga,
 			Subtotal:    subtotal,
 		})
 	}
 	// Simpan semua ItemPesanan
 	if len(itemPesananList) > 0 {
-		if err := config.DB.CreateInBatches(itemPesananList, 100).Error; err != nil {
+		if err := tx.CreateInBatches(itemPesananList, 100).Error; err != nil {
+			tx.Rollback()
 			return c.JSON(http.StatusInternalServerError, utils.ErrorResponse("Failed to save order items"))
 		}
 	}
@@ -176,17 +219,23 @@ func UserCreateOrderWithCod(c echo.Context) error {
 	// Update total pesanan, karena COD maka ongkir = 0
 	pesanan.TotalBarang = totalBarang
 	pesanan.TotalBayar = totalBarang
-	if err := config.DB.Save(&pesanan).Error; err != nil {
+	if err := tx.Save(&pesanan).Error; err != nil {
+		tx.Rollback()
 		return c.JSON(http.StatusInternalServerError, utils.ErrorResponse("Failed to update order total"))
 	}
 
 	// Kosongkan keranjang
-	if err := config.DB.Where("keranjang_id = ?", keranjang.ID).Delete(&models.ItemKeranjang{}).Error; err != nil {
+	if err := tx.Where("keranjang_id = ?", keranjang.ID).Delete(&models.ItemKeranjang{}).Error; err != nil {
+		tx.Rollback()
 		log.Printf("Warning: failed to clear cart items: %v", err)
 	}
 	keranjang.TotalSementara = 0
 	keranjang.JumlahBerat = 0
-	config.DB.Save(&keranjang)
+	tx.Save(&keranjang)
+
+	if err := tx.Commit().Error; err != nil {
+		return c.JSON(http.StatusInternalServerError, utils.ErrorResponse("Failed to commit transaction"))
+	}
 
 	return c.JSON(http.StatusOK, utils.SuccessResponse("COD order created successfully", map[string]interface{}{
 		"order_id": pesanan.ID,
