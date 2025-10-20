@@ -139,6 +139,16 @@ func AdminCreateStatusOrder(c echo.Context) error {
 		return c.JSON(http.StatusBadRequest, utils.ErrorResponse("Order is empty"))
 	}
 
+	var newStatus string
+	switch statusOrderReq.Status {
+	case "Gagal":
+		newStatus = "Gagal"
+	case "Diterima":
+		newStatus = "Diterima"
+	default:
+		return c.JSON(http.StatusBadRequest, utils.ErrorResponse("Status tidak valid. Harus 'Gagal' atau 'Diterima'"))
+	}
+
 	// Buat RiwayatPesanan
 	riwayatPesanan := models.RiwayatPesanan{
 		TotalBarang:      pesanan.TotalBarang,
@@ -146,7 +156,7 @@ func AdminCreateStatusOrder(c echo.Context) error {
 		TotalBayar:       pesanan.TotalBayar,
 		MetodePembayaran: pesanan.MetodePembayaran,
 		BuktiTransfer:    pesanan.BuktiTransfer,
-		Status:           statusOrderReq.Status,
+		Status:           newStatus,
 		NoResi:           pesanan.NoResi,
 		FotoResi:         pesanan.FotoResi,
 		UserIDAsAdmin:    adminID,

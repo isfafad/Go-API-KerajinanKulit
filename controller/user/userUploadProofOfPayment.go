@@ -86,13 +86,16 @@ func UserUploadProofOfPayment(c echo.Context) error {
 		return c.JSON(http.StatusNotFound, utils.ErrorResponse("Order not found"))
 	}
 
-	pesanan.BuktiTransfer = gambarPath // simpan nama file ke kolom bukti_transfer
-	if err := config.DB.Save(&pesanan).Error; err != nil {
-		return c.JSON(http.StatusInternalServerError, utils.ErrorResponse("Failed to update order"))
+	if err := config.DB.Model(&pesanan).Updates(models.Pesanan{
+		BuktiTransfer: gambarPath,
+		Status:        "Menunggu Verifikasi Admin",
+	}).Error; err != nil {
+		return c.JSON(http.StatusInternalServerError, utils.ErrorResponse("Failed to update status order"))
 	}
 
 	return c.JSON(http.StatusOK, utils.SuccessResponse("Proof uploaded successfully", map[string]interface{}{
 		"order_id":       orderID,
-		"bukti_transfer": filename,
+		"bukti_transfer": pesanan.BuktiTransfer,
+		"status":         pesanan.Status,
 	}))
 }

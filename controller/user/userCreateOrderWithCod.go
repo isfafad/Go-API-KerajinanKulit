@@ -154,7 +154,7 @@ func UserCreateOrderWithCod(c echo.Context) error {
 		UserID:           userID,
 		OngkirID:         nil,
 		MetodePembayaran: "cod",
-		Status:           "menunggu_pertemuan_janji",
+		Status:           "Menunggu Pertemuan Janji",
 		TotalBarang:      0,
 		TotalOngkir:      0,
 		TotalBayar:       0,
@@ -185,13 +185,13 @@ func UserCreateOrderWithCod(c echo.Context) error {
 		}
 
 		// Validasi stok
-		if produk.Stok < int(cartItem.JumlahItem) {
+		if produk.Stok < cartItem.JumlahItem {
 			tx.Rollback()
 			return c.JSON(http.StatusBadRequest, utils.ErrorResponse("Insufficient stock for product: "+produk.Nama))
 		}
 
 		//Kurangi stok
-		produk.Stok -= int(cartItem.JumlahItem)
+		produk.Stok -= cartItem.JumlahItem
 		if err := tx.Save(&produk).Error; err != nil {
 			tx.Rollback()
 			return c.JSON(http.StatusInternalServerError, utils.ErrorResponse("Failed to update stock"))

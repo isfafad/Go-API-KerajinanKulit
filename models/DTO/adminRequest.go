@@ -13,3 +13,12 @@ type AdminAddOrUpdateProductRequest struct {
 type AdminCreateStatusOrderRequest struct {
 	Status string `json:"status" form:"status"`
 }
+
+type AdminConfirmPaymentRequest struct {
+	Status string `json:"status" form:"status"`
+}
+
+type AdminUploadReceiptRequest struct {
+	NoResi   string `json:"no_resi" form:"no_resi"`
+	FotoResi string `json:"foto_resi" form:"foto_resi"`
+}

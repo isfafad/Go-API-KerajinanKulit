@@ -252,13 +252,13 @@ func UserCreateOrderWithShipping(c echo.Context) error {
 		}
 
 		// Validasi stok
-		if produk.Stok < int(cartItem.JumlahItem) {
+		if produk.Stok < cartItem.JumlahItem {
 			tx.Rollback()
 			return c.JSON(http.StatusBadRequest, utils.ErrorResponse("Insufficient stock for product: "+produk.Nama))
 		}
 
 		//Kurangi stok
-		produk.Stok -= int(cartItem.JumlahItem)
+		produk.Stok -= cartItem.JumlahItem
 		if err := tx.Save(&produk).Error; err != nil {
 			tx.Rollback()
 			return c.JSON(http.StatusInternalServerError, utils.ErrorResponse("Failed to update stock"))

@@ -51,6 +51,8 @@ func Init() *echo.Echo {
 	adminGroup.DELETE("/deleteproduct/:id", admin.AdminDeleteProduct)
 	adminGroup.GET("/getincoming/order", admin.AdminGetIncomingAllOrder)
 	adminGroup.GET("/getincoming/order/getproof/:order_id", admin.AdminGetProofOfPayment)
+	adminGroup.POST("/getincoming/order/confirmpayment/:order_id", admin.AdminConfirmPayment)
+	adminGroup.POST("/getincoming/order/uploadreceipt/:order_id", admin.AdminUploadReceipt)
 	adminGroup.GET("/getincoming/order/givestatus/:order_id", admin.AdminGetStatusOrder)
 	adminGroup.GET("/getincoming/order/getgivestatus/:order_id", admin.AdminGetStatusOrder)
 	adminGroup.POST("/getincoming/order/createstatus/:order_id", admin.AdminCreateStatusOrder)
