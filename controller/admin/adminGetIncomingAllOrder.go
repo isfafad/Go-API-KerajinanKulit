@@ -14,7 +14,7 @@ import (
 func AdminGetIncomingAllOrder(c echo.Context) error {
 
 	var all_pesanan []models.Pesanan
-	if err := config.DB.Preload("User").Preload("ItemPesanan.Produk").Preload("OngkosKirim").Find(&all_pesanan).Error; err != nil {
+	if err := config.DB.Preload("User").Preload("ItemPesanan.Produk").Preload("OngkosKirim").Where("status != ?", "moved_to_history").Find(&all_pesanan).Error; err != nil {
 		if errors.Is(err, gorm.ErrRecordNotFound) {
 			return c.JSON(http.StatusNotFound, utils.ErrorResponse("No order found"))
 		}
@@ -47,6 +47,7 @@ func AdminGetIncomingAllOrder(c echo.Context) error {
 			TotalOngkir:      pesanan.TotalOngkir,
 			TotalBayar:       pesanan.TotalBayar,
 			Alamat:           pesanan.OngkosKirim.AlamatLengkap,
+			Status:           pesanan.Status,
 			ItemPesanan:      itemResponses,
 		}
 

@@ -48,7 +48,7 @@ func UserGetAllOrder(c echo.Context) error {
 
 	var all_pesanan []models.Pesanan
 	if err := config.DB.Preload("User").Preload("ItemPesanan.Produk").Where("user_id = ?", userID).Where("status != ?", "moved_to_history").Find(&all_pesanan).Error; err != nil {
-		return c.JSON(http.StatusInternalServerError, utils.ErrorResponse("Failed to load cart"))
+		return c.JSON(http.StatusInternalServerError, utils.ErrorResponse("Failed to load order"))
 	}
 	//Catatan: gorm.ErrRecordNotFound tidak akan pernah muncul dari Find() — karena Find() mengembalikan slice kosong (bukan error) jika tidak ada data. Error hanya muncul jika ada masalah koneksi/query.
 
@@ -77,6 +77,7 @@ func UserGetAllOrder(c echo.Context) error {
 			MetodePembayaran: pesanan.MetodePembayaran,
 			TotalOngkir:      pesanan.TotalOngkir,
 			TotalBayar:       pesanan.TotalBayar,
+			Status:           pesanan.Status,
 			ItemPesanan:      itemResponses,
 		}
 

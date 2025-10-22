@@ -39,6 +39,7 @@ func AdminGetHistoryOrder(c echo.Context) error {
 		// Buat response untuk pesanan ini
 		response := DTO.AdminGetHistoryOrderResponse{
 			ID:                 riwayat.ID,
+			IDPesanan:          riwayat.PesananID,
 			Date:               riwayat.CreatedAt.Format("02-01-2006"),
 			Name:               riwayat.UserCustomer.FullName,
 			NoHp:               riwayat.UserCustomer.NoHP,
@@ -47,6 +48,7 @@ func AdminGetHistoryOrder(c echo.Context) error {
 			TotalBayar:         riwayat.TotalBayar,
 			TotalBarang:        riwayat.TotalBarang,
 			Alamat:             riwayat.OngkosKirim.AlamatLengkap,
+			Status:             riwayat.Status,
 			ItemPesananSelesai: itemResponses,
 		}
 

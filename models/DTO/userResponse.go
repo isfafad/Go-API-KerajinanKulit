@@ -76,6 +76,7 @@ type UserAllOrdersResponse struct {
 	MetodePembayaran string              `json:"metode_pembayaran"`
 	TotalOngkir      int64               `json:"total_ongkir"`
 	TotalBayar       int64               `json:"total_bayar"`
+	Status           string              `json:"status"`
 	ItemPesanan      []ItemOrderResponse `json:"item_pesanan"`
 }
 

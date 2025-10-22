@@ -37,6 +37,7 @@ type AdminGetIncomingAllOrdersResponse struct {
 	TotalOngkir      int64                       `json:"total_ongkir"`
 	TotalBayar       int64                       `json:"total_bayar"`
 	Alamat           string                      `json:"alamat"`
+	Status           string                      `json:"status"`
 	ItemPesanan      []ItemIncomingOrderResponse `json:"item_pesanan"`
 }
 
@@ -60,8 +61,8 @@ type AdminOrderGiveResponse struct {
 }
 
 type AdminGetHistoryOrderResponse struct {
-	ID uint `json:"id"`
-	//IDPesanan        uint                        `json:"id_pesanan"`
+	ID                 uint                       `json:"id"`
+	IDPesanan          uint                       `json:"id_pesanan"`
 	Date               string                     `json:"date"`
 	Name               string                     `json:"name"`
 	NoHp               string                     `json:"no_hp"`
@@ -70,6 +71,7 @@ type AdminGetHistoryOrderResponse struct {
 	TotalBayar         int64                      `json:"total_bayar"`
 	TotalBarang        int64                      `json:"total_barang"`
 	Alamat             string                     `json:"alamat"`
+	Status             string                     `json:"status"`
 	ItemPesananSelesai []ItemHistoryOrderResponse `json:"item_pesanan_selesai"`
 }
 

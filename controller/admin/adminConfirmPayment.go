@@ -38,7 +38,7 @@ func AdminConfirmPayment(c echo.Context) error {
 	case "Palsu":
 		newStatus = "Pembayaran Gagal"
 	case "Valid":
-		newStatus = "Pengemasan"
+		newStatus = "Sedang Dikemas"
 	default:
 		return c.JSON(http.StatusBadRequest, utils.ErrorResponse("Status tidak valid. Harus 'Palsu' atau 'Valid'"))
 	}

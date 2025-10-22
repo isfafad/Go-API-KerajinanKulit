@@ -37,7 +37,8 @@ func Init() *echo.Echo {
 	userGroup.POST("/postcod/order/:keranjang_id", user.UserCreateOrderWithCod)
 	userGroup.GET("/getshipping/order/:keranjang_id", user.UserGetShipping)
 	userGroup.POST("/postshipping/order/:keranjang_id", user.UserCreateOrderWithShipping)
-	userGroup.GET("/getalluser/order", user.UserGetAllOrder)
+	userGroup.GET("/getallorder", user.UserGetAllOrder)
+	userGroup.GET("/getallorder/completed", user.UserGetOrderCompleted)
 	userGroup.GET("/get/order/proofoftransfer/:order_id", user.UserGetProofOfPayment)
 	userGroup.POST("/post/order/proofoftransfer/:order_id", user.UserUploadProofOfPayment)
 
