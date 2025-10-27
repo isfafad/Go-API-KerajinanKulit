@@ -8,6 +8,7 @@ import (
 	"fmt"
 	"github.com/labstack/echo/v4"
 	"io"
+	"log"
 	"net/http"
 	"os"
 	"path/filepath"
@@ -88,6 +89,13 @@ func AdminAddProduct(c echo.Context) error {
 
 	if err := config.DB.Create(&produkDB).Error; err != nil {
 		return c.JSON(http.StatusInternalServerError, utils.ErrorResponse("Failed to add data product"))
+	}
+
+	log.Println("Menjalankan sync-tfidf")
+	if err := utils.SyncTFIDF(); err != nil {
+		log.Printf("Gagal sync TF-IDF saat startup: %v", err)
+	} else {
+		log.Println("TF-IDF berhasil disinkronkan saat startup")
 	}
 
 	response := DTO.AdminAddOrUpdateProductResponse{

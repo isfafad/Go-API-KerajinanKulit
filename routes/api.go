@@ -4,9 +4,8 @@ import (
 	"app/controller/admin"
 	"app/controller/user"
 	"app/middleware"
-	"net/http"
-
 	"github.com/labstack/echo/v4"
+	"net/http"
 )
 
 func Init() *echo.Echo {

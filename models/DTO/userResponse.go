@@ -91,3 +91,13 @@ type UserOrderForProofResponse struct {
 	Fullname   string `json:"fullname"`
 	TotalHarga int64  `json:"total_bayar"`
 }
+
+type RecommendationResponse struct {
+	TargetProductID int                  `json:"target_product_id"`
+	Recommendations []RecommendationItem `json:"recommendations"`
+}
+
+type RecommendationItem struct {
+	ProductID  int     `json:"product_id"`
+	Similarity float64 `json:"similarity"`
+}

@@ -3,6 +3,7 @@ package main
 import (
 	"app/config"
 	"app/routes"
+	"app/utils"
 	"github.com/joho/godotenv"
 	"log"
 	"os"
@@ -18,6 +19,13 @@ func main() {
 	config.ConnectDB()
 
 	config.AutoMigrate()
+
+	log.Println("Menjalankan sync-tfidf")
+	if err := utils.SyncTFIDF(); err != nil {
+		log.Printf("Gagal sync TF-IDF saat startup: %v", err)
+	} else {
+		log.Println("TF-IDF berhasil disinkronkan saat startup")
+	}
 
 	e := routes.Init()
 
