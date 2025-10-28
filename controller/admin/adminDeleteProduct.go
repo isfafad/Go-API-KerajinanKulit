@@ -5,6 +5,7 @@ import (
 	"app/models"
 	"app/utils"
 	"github.com/labstack/echo/v4"
+	"log"
 	"net/http"
 	"strconv"
 )
@@ -23,6 +24,13 @@ func AdminDeleteProduct(c echo.Context) error {
 	// Hapus data produk dari database berdasarkan ID
 	if err := config.DB.Unscoped().Where("id = ?", productID).Delete(&models.Produk{}).Error; err != nil {
 		return c.JSON(http.StatusInternalServerError, utils.ErrorResponse("Failed to delete product"))
+	}
+
+	log.Println("Menjalankan sync-tfidf")
+	if err := utils.SyncTFIDF(); err != nil {
+		log.Printf("Gagal sync TF-IDF saat startup: %v", err)
+	} else {
+		log.Println("TF-IDF berhasil disinkronkan saat startup")
 	}
 
 	return c.JSON(http.StatusOK, utils.SuccessResponse("Product has been deleted", nil))

@@ -10,6 +10,7 @@ import (
 	"github.com/labstack/echo/v4"
 	"gorm.io/gorm"
 	"io"
+	"log"
 	"net/http"
 	"os"
 	"path/filepath"
@@ -131,6 +132,13 @@ func AdminUpdateProduct(c echo.Context) error {
 	// Lakukan update
 	if err := config.DB.Model(&produkDB).Updates(updates).Error; err != nil {
 		return c.JSON(http.StatusInternalServerError, utils.ErrorResponse("Failed to update product"))
+	}
+
+	log.Println("Menjalankan sync-tfidf")
+	if err := utils.SyncTFIDF(); err != nil {
+		log.Printf("Gagal sync TF-IDF saat startup: %v", err)
+	} else {
+		log.Println("TF-IDF berhasil disinkronkan saat startup")
 	}
 
 	response := DTO.AdminAddOrUpdateProductResponse{

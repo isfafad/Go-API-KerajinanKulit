@@ -31,5 +31,10 @@ func main() {
 
 	os.Getenv("PORT")
 
+	go func() {
+		log.Println("Menjalankan expired order (background job)")
+		utils.ExpiredOrder()
+	}()
+
 	e.Logger.Fatal(e.Start(":8080"))
 }

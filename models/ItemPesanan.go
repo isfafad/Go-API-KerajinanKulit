@@ -13,7 +13,7 @@ type ItemPesanan struct {
 	PesananID uint `gorm:"column:pesanan_id"`
 	ProdukID  uint `gorm:"column:produk_id"`
 
-	Pesanan Pesanan `gorm:"foreignKey:PesananID"`
+	Pesanan Pesanan `gorm:"foreignKey:PesananID;constraint:OnDelete:CASCADE"`
 	Produk  Produk  `gorm:"foreignKey:ProdukID"`
 }
 
