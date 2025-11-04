@@ -18,6 +18,7 @@ type UserProfileResponse struct {
 	Password string `json:"password"`
 }
 type UserGetAllProductsResponse struct {
+	ID     uint   `json:"id"`
 	Nama   string `json:"nama"`
 	Gambar string `json:"gambar"`
 	Harga  int64  `json:"harga"`

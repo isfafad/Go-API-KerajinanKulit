@@ -29,6 +29,8 @@ func main() {
 
 	e := routes.Init()
 
+	e.Static("/images", "uploads")
+
 	os.Getenv("PORT")
 
 	go func() {

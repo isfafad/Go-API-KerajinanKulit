@@ -1,9 +1,7 @@
-version: '3.8'
-
 services:
   # Layanan 1: Aplikasi Go Anda
   go-app:
-    build: .
+    build: ./Go-API-KerajinanKulit
     container_name: go_backend
     restart: unless-stopped
     ports:
@@ -16,6 +14,7 @@ services:
       - DB_USER=postgres
       - DB_PASSWORD=isfa797
       - DB_NAME=kerajinan_kulit_stag
+      - FASTAPI_URL=http://fastapi-recommender:8000
     volumes:
       # PENTING:
       # "Pasang" volume bernama 'go-uploads'
@@ -48,6 +47,23 @@ services:
       interval: 5s
       timeout: 5s
       retries: 5
+
+  # 3. LAYANAN FASTAPI
+  fastapi-recommender:
+    build:
+      context: ./Fast-API-TfIdfandCosineRecommendation # Path ke folder FastAPI Anda
+      dockerfile: DockerFile # Nama file Docker Anda
+    container_name: fastapi_recommender_service
+    ports:
+      - "8000:8000" # Sesuai dengan Dockerfile Anda
+    environment:
+      # Menggunakan nama service 'postgres_db' sebagai host
+      DATABASE_URL: "postgresql://postgres:isfa797@postgres_db:5432/kerajinan_kulit_stag"
+    depends_on:
+      postgres-db:
+        condition: service_healthy # Menunggu database siap
+    networks:
+      - app-network
 
 networks:
   app-network:

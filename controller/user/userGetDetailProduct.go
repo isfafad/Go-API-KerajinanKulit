@@ -11,6 +11,7 @@ import (
 	"github.com/labstack/echo/v4"
 	"gorm.io/gorm"
 	"net/http"
+	"os"
 	"strconv"
 )
 
@@ -35,8 +36,12 @@ func UserGetDetailProduct(c echo.Context) error {
 	}
 
 	// 2. Panggil FastAPI untuk rekomendasi
-	fastAPIURL := fmt.Sprintf("http://localhost:8000/recommend/%d?top_k=4", productID)
-	resp, err := config.InternalClient.Get(fastAPIURL)
+	fastapiUrl := os.Getenv("FASTAPI_URL")
+	if fastapiUrl == "" {
+		fastapiUrl = "http://localhost:8000"
+	}
+	url := fmt.Sprintf("%s/recommend/%d?top_k=4", fastapiUrl, productID)
+	resp, err := config.InternalClient.Get(url)
 	if err != nil {
 		return c.JSON(http.StatusInternalServerError, utils.ErrorResponse("Failed to fetch recommendations"))
 	}

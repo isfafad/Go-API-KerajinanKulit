@@ -41,7 +41,7 @@ func AdminAddProduct(c echo.Context) error {
 		return c.JSON(http.StatusBadRequest, utils.ErrorResponse("Hanya file jpg, jpeg, png, gif yang diperbolehkan"))
 	}
 
-	//Validasi ukuran
+	// Validasi ukuran file (max 3MB)
 	if file.Size > 3*1024*1024 {
 		return c.JSON(http.StatusBadRequest, utils.ErrorResponse("Ukuran file maksimal 3MB"))
 	}
@@ -74,8 +74,10 @@ func AdminAddProduct(c echo.Context) error {
 		return c.JSON(http.StatusInternalServerError, utils.ErrorResponse("Gagal menyalin file"))
 	}
 
-	// Simpan path relatif ke database
-	gambarPath := filepath.Join("products", filename)
+	gambarPath := filepath.ToSlash(filepath.Join("products", filename))
+
+	log.Printf("Gambar disimpan di: %s", uploadPath)
+	log.Printf("Path yang disimpan ke DB: %s", gambarPath)
 
 	produkDB := &models.Produk{
 		Nama:       addProductRequest.Nama,
@@ -101,6 +103,7 @@ func AdminAddProduct(c echo.Context) error {
 	response := DTO.AdminAddOrUpdateProductResponse{
 		Nama:       produkDB.Nama,
 		Harga:      produkDB.Harga,
+		Gambar:     produkDB.Gambar,
 		Stok:       produkDB.Stok,
 		KategoriID: produkDB.KategoriID,
 	}

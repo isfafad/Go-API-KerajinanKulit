@@ -3,12 +3,17 @@ package utils
 import (
 	"fmt"
 	"net/http"
+	"os"
 
 	"app/config"
 )
 
 func SyncTFIDF() error {
-	url := "http://localhost:8000/sync-tfidf"
+	fastapiUrl := os.Getenv("FASTAPI_URL")
+	if fastapiUrl == "" {
+		fastapiUrl = "http://localhost:8000" //
+	}
+	url := fastapiUrl + "/sync-tfidf"
 	resp, err := config.InternalClient.Post(url, "application/json", nil)
 	if err != nil {
 		return fmt.Errorf("gagal menghubungi FastAPI: %w", err)
