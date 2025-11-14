@@ -1,5 +1,7 @@
 package DTO
 
+import "time"
+
 type UserLoginResponse struct {
 	Email string `json:"email"`
 	Token string `json:"token"`
@@ -22,6 +24,7 @@ type UserGetAllProductsResponse struct {
 	Nama   string `json:"nama"`
 	Gambar string `json:"gambar"`
 	Harga  int64  `json:"harga"`
+	Stok   int    `json:"stok"`
 }
 
 // DTO utama untuk response keranjang
@@ -88,9 +91,10 @@ type ItemOrderResponse struct {
 }
 
 type UserOrderForProofResponse struct {
-	Tanggal    string `json:"tanggal"`
-	Fullname   string `json:"fullname"`
-	TotalHarga int64  `json:"total_bayar"`
+	Tanggal       string `json:"tanggal"`
+	Fullname      string `json:"fullname"`
+	TotalHarga    int64  `json:"total_bayar"`
+	BuktiTransfer string `json:"bukti_transfer"`
 }
 
 type RecommendationResponse struct {
@@ -100,5 +104,23 @@ type RecommendationResponse struct {
 
 type RecommendationItem struct {
 	ProductID  int     `json:"product_id"`
+	Nama       string  `json:"nama"`
+	Gambar     string  `json:"gambar"`
+	Harga      int64   `json:"harga"`
 	Similarity float64 `json:"similarity"`
+}
+
+type ChatSenderInfo struct {
+	ID       uint   `json:"id"`
+	Username string `json:"username,omitempty"`
+	FullName string `json:"full_name,omitempty"`
+	Email    string `json:"email,omitempty"`
+}
+
+type ChatMessageResponse struct {
+	ID        uint           `json:"id"`
+	Content   string         `json:"content"`
+	CreatedAt time.Time      `json:"created_at"`
+	Sender    ChatSenderInfo `json:"sender"`
+	Receiver  ChatSenderInfo `json:"receiver"`
 }

@@ -5,17 +5,27 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="1bef77e4-ca6e-4033-bec1-94d8950cc010" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/config/pusher.go" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/controller/admin/adminGetCategoryProduct.go" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/controller/admin/adminGetChatHistory.go" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/controller/admin/adminSendMessageChat.go" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/controller/user/testPusher.go" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/controller/user/userGetChatHistory.go" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/controller/user/userSendMessageChat.go" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/utils/mapKeysChat.go" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app.go" beforeDir="false" afterPath="$PROJECT_DIR$/app.go" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/controller/admin/adminAddProduct.go" beforeDir="false" afterPath="$PROJECT_DIR$/controller/admin/adminAddProduct.go" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/controller/admin/adminGetAllProduct.go" beforeDir="false" afterPath="$PROJECT_DIR$/controller/admin/adminGetAllProduct.go" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/controller/admin/adminUpdateProduct.go" beforeDir="false" afterPath="$PROJECT_DIR$/controller/admin/adminUpdateProduct.go" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/controller/user/userGetAllProduct.go" beforeDir="false" afterPath="$PROJECT_DIR$/controller/user/userGetAllProduct.go" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/controller/user/userGetDetailProduct.go" beforeDir="false" afterPath="$PROJECT_DIR$/controller/user/userGetDetailProduct.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/controller/user/userGetProofOfPayment.go" beforeDir="false" afterPath="$PROJECT_DIR$/controller/user/userGetProofOfPayment.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/controller/user/userUploadProofOfPayment.go" beforeDir="false" afterPath="$PROJECT_DIR$/controller/user/userUploadProofOfPayment.go" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/docker-compose.yml" beforeDir="false" afterPath="$PROJECT_DIR$/docker-compose.yml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/models/DTO/adminResponse.go" beforeDir="false" afterPath="$PROJECT_DIR$/models/DTO/adminResponse.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/go.mod" beforeDir="false" afterPath="$PROJECT_DIR$/go.mod" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/go.sum" beforeDir="false" afterPath="$PROJECT_DIR$/go.sum" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/models/Chat.go" beforeDir="false" afterPath="$PROJECT_DIR$/models/Chat.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/models/DTO/userRequest.go" beforeDir="false" afterPath="$PROJECT_DIR$/models/DTO/userRequest.go" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/models/DTO/userResponse.go" beforeDir="false" afterPath="$PROJECT_DIR$/models/DTO/userResponse.go" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/utils/sync_tfidf.go" beforeDir="false" afterPath="$PROJECT_DIR$/utils/sync_tfidf.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/routes/api.go" beforeDir="false" afterPath="$PROJECT_DIR$/routes/api.go" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -65,8 +75,8 @@
       <recent name="D:\010.PemWebndUI\000.Github\Go-API-KerajinanKulit\controller" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
-      <recent name="D:\010.PemWebndUI\000.Github\Go-API-KerajinanKulit\controller\user" />
       <recent name="D:\010.PemWebndUI\000.Github\Go-API-KerajinanKulit\controller\admin" />
+      <recent name="D:\010.PemWebndUI\000.Github\Go-API-KerajinanKulit\controller\user" />
     </key>
   </component>
   <component name="SharedIndexes">

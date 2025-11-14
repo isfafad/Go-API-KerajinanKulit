@@ -38,5 +38,12 @@ func main() {
 		utils.ExpiredOrder()
 	}()
 
+	appID := os.Getenv("PUSHER_APP_ID")
+	key := os.Getenv("PUSHER_KEY")
+	secret := os.Getenv("PUSHER_SECRET")
+	cluster := os.Getenv("PUSHER_CLUSTER")
+
+	config.InitPusher(appID, key, secret, cluster)
+	
 	e.Logger.Fatal(e.Start(":8080"))
 }

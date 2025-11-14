@@ -26,7 +26,7 @@ func UserGetDetailProduct(c echo.Context) error {
 		return c.JSON(http.StatusBadRequest, utils.ErrorResponse("Invalid product ID, Product ID must be a number"))
 	}
 
-	// 1. Ambil detail produk dari DB
+	// Ambil detail produk dari DB
 	var produkDB models.Produk
 	if err := config.DB.First(&produkDB, "id = ?", productID).Error; err != nil {
 		if errors.Is(err, gorm.ErrRecordNotFound) {
@@ -35,7 +35,7 @@ func UserGetDetailProduct(c echo.Context) error {
 		return c.JSON(http.StatusInternalServerError, utils.ErrorResponse("Failed to retrieve product"))
 	}
 
-	// 2. Panggil FastAPI untuk rekomendasi
+	// Panggil FastAPI untuk rekomendasi
 	fastapiUrl := os.Getenv("FASTAPI_URL")
 	if fastapiUrl == "" {
 		fastapiUrl = "http://localhost:8000"
@@ -48,7 +48,6 @@ func UserGetDetailProduct(c echo.Context) error {
 	defer resp.Body.Close()
 
 	if resp.StatusCode != http.StatusOK {
-		// Misal: TF-IDF belum di-sync → beri respons default kosong
 		recommendations := DTO.RecommendationResponse{
 			TargetProductID: productID,
 			Recommendations: []DTO.RecommendationItem{},
@@ -67,7 +66,7 @@ func UserGetDetailProduct(c echo.Context) error {
 		return c.JSON(http.StatusInternalServerError, utils.ErrorResponse("Invalid recommendation response format"))
 	}
 
-	// 3. Gabungkan produk + rekomendasi
+	// Gabungkan response produk + rekomendasi
 	result := map[string]interface{}{
 		"product":         produkDB,
 		"recommendations": recResp.Recommendations,

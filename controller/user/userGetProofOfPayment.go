@@ -27,9 +27,10 @@ func UserGetProofOfPayment(c echo.Context) error {
 	}
 
 	response := DTO.UserOrderForProofResponse{
-		Fullname:   pesanan.User.FullName,
-		TotalHarga: pesanan.TotalBayar,
-		Tanggal:    pesanan.CreatedAt.Format("02-01-2006"),
+		Fullname:      pesanan.User.FullName,
+		TotalHarga:    pesanan.TotalBayar,
+		Tanggal:       pesanan.CreatedAt.Format("02-01-2006"),
+		BuktiTransfer: pesanan.BuktiTransfer,
 	}
 
 	return c.JSON(http.StatusOK, utils.SuccessResponse("Order info for proof", response))

@@ -14,20 +14,24 @@ type LoginRequest struct {
 }
 
 type UserChangePasswordRequest struct {
-	OldPassword     string `json:"old_password" validate:"required,min=6"`
-	NewPassword     string `json:"new_password" validate:"required,min=6"`
-	ConfirmPassword string `json:"confirm_password" validate:"required,min=6"`
+	OldPassword     string `json:"old_password" form:"old_password" validate:"required,min=6"`
+	NewPassword     string `json:"new_password" form:"new_password" validate:"required,min=6"`
+	ConfirmPassword string `json:"confirm_password" form:"confirm_password" validate:"required,min=6"`
 }
 
 type UserAddOrUpdateCartItemRequest struct {
-	ProductID uint `json:"product_id" validate:"required"`
-	Quantity  int  `json:"quantity" validate:"required,min=1"`
+	ProductID uint `json:"product_id" form:"product_id" validate:"required"`
+	Quantity  int  `json:"quantity" form:"quantity" validate:"required,min=1"`
 }
 
 type UserAddShippingRequest struct {
-	BiayaOngkir   int64  `json:"biaya_ongkir"`
-	Provinsi      string `json:"provinsi"`
-	Kota          string `json:"kota"`
-	Kurir         string `json:"kurir"`
-	AlamatLengkap string `json:"alamat_lengkap"`
+	BiayaOngkir   int64  `json:"biaya_ongkir" form:"biaya_ongkir"`
+	Provinsi      string `json:"provinsi" form:"provinsi"`
+	Kota          string `json:"kota" form:"kota"`
+	Kurir         string `json:"kurir" form:"kurir"`
+	AlamatLengkap string `json:"alamat_lengkap" form:"alamat_lengkap"`
+}
+
+type ChatMessage struct {
+	Message string `json:"message" form:"message"`
 }

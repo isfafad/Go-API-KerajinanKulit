@@ -15,6 +15,10 @@ services:
       - DB_PASSWORD=isfa797
       - DB_NAME=kerajinan_kulit_stag
       - FASTAPI_URL=http://fastapi-recommender:8000
+      - PUSHER_APP_ID=2076968
+      - PUSHER_KEY=5c6634e7321440ff7208
+      - PUSHER_SECRET=e43225d66295fb8dea9b
+      - PUSHER_CLUSTER=ap1
     volumes:
       # PENTING:
       # "Pasang" volume bernama 'go-uploads'

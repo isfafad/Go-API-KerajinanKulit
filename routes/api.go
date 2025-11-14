@@ -18,12 +18,11 @@ func Init() *echo.Echo {
 		return c.String(http.StatusOK, "Selamat Datang di API Sistem Kerajinan Kulit !!!")
 	})
 
-	//register and login routes
+	//user routes
 	e.POST("/user/login", user.Login)
 	e.POST("/user/register", user.UserRegister)
-	e.POST("/admin/login", admin.AdminLogin)
+	e.POST("/test/pusher", user.TestPusher)
 
-	//user routes
 	userGroup := e.Group("/user")
 	userGroup.Use(middleware.AuthorizationUser)
 	userGroup.GET("/getprofile", user.UserGetProfile)
@@ -40,8 +39,12 @@ func Init() *echo.Echo {
 	userGroup.GET("/getallorder/completed", user.UserGetOrderCompleted)
 	userGroup.GET("/get/order/proofoftransfer/:order_id", user.UserGetProofOfPayment)
 	userGroup.POST("/post/order/proofoftransfer/:order_id", user.UserUploadProofOfPayment)
+	userGroup.POST("/send/message/:order_id", user.UserSendMessageChat)
+	userGroup.GET("/chat/history/:order_id", user.UserGetChatHistory)
 
 	//admin routes
+	e.POST("/admin/login", admin.AdminLogin)
+
 	adminGroup := e.Group("/admin")
 	adminGroup.Use(middleware.AuthorizationAdmin)
 	adminGroup.GET("/getallproduct", admin.AdminGetAllProduct)
@@ -58,5 +61,8 @@ func Init() *echo.Echo {
 	adminGroup.POST("/getincoming/order/createstatus/:order_id", admin.AdminCreateStatusOrder)
 	adminGroup.GET("/gethistory/order", admin.AdminGetHistoryOrder)
 	adminGroup.GET("/gethistory/order/getreceipt/:history_id", admin.AdminGetReceipt)
+	adminGroup.GET("/category/product", admin.AdminGetCategoryProduct)
+	adminGroup.POST("/send/message/:order_id", admin.AdminSendMessageChat)
+	adminGroup.GET("/chat/history/:order_id", admin.AdminGetChatHistory)
 	return e
 }

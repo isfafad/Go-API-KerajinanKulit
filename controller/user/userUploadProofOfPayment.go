@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"github.com/labstack/echo/v4"
 	"io"
+	"log"
 	"net/http"
 	"os"
 	"path/filepath"
@@ -44,7 +45,7 @@ func UserUploadProofOfPayment(c echo.Context) error {
 		return c.JSON(http.StatusBadRequest, utils.ErrorResponse("Hanya file jpg, jpeg, png, gif yang diperbolehkan"))
 	}
 
-	//Validasi ukuran
+	// Validasi ukuran file (max 3MB)
 	if file.Size > 3*1024*1024 {
 		return c.JSON(http.StatusBadRequest, utils.ErrorResponse("Ukuran file maksimal 3MB"))
 	}
@@ -77,8 +78,10 @@ func UserUploadProofOfPayment(c echo.Context) error {
 		return c.JSON(http.StatusInternalServerError, utils.ErrorResponse("Gagal menyalin file"))
 	}
 
-	// Simpan path relatif ke database
-	gambarPath := filepath.Join("proof_of_payment", filename)
+	gambarPath := filepath.ToSlash(filepath.Join("proof_of_payment", filename))
+
+	log.Printf("Gambar disimpan di: %s", uploadPath)
+	log.Printf("Path yang disimpan ke DB: %s", gambarPath)
 
 	// Update pesanan di database
 	var pesanan models.Pesanan
