@@ -33,6 +33,7 @@ func AdminLogin(c echo.Context) error {
 	token := middleware.CreateToken(int(user.ID), user.Email, true) // true = isAdmin
 
 	response := DTO.AdminLoginResponse{
+		Id:    user.ID,
 		Email: user.Email,
 		Token: token,
 	}

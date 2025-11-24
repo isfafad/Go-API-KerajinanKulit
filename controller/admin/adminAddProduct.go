@@ -93,12 +93,11 @@ func AdminAddProduct(c echo.Context) error {
 		return c.JSON(http.StatusInternalServerError, utils.ErrorResponse("Failed to add data product"))
 	}
 
-	log.Println("Menjalankan sync-tfidf")
-	if err := utils.SyncTFIDF(); err != nil {
-		log.Printf("Gagal sync TF-IDF saat startup: %v", err)
-	} else {
-		log.Println("TF-IDF berhasil disinkronkan saat startup")
-	}
+	go func() {
+		if err := utils.SyncTFIDF(); err != nil {
+			log.Printf("Gagal sync TF-IDF : %v", err)
+		}
+	}()
 
 	response := DTO.AdminAddOrUpdateProductResponse{
 		Nama:       produkDB.Nama,

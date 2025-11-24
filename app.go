@@ -20,12 +20,11 @@ func main() {
 
 	config.AutoMigrate()
 
-	log.Println("Menjalankan sync-tfidf")
-	if err := utils.SyncTFIDF(); err != nil {
-		log.Printf("Gagal sync TF-IDF saat startup: %v", err)
-	} else {
-		log.Println("TF-IDF berhasil disinkronkan saat startup")
-	}
+	go func() {
+		if err := utils.SyncTFIDF(); err != nil {
+			log.Printf("Gagal sync TF-IDF saat startup: %v", err)
+		}
+	}()
 
 	e := routes.Init()
 
@@ -44,6 +43,6 @@ func main() {
 	cluster := os.Getenv("PUSHER_CLUSTER")
 
 	config.InitPusher(appID, key, secret, cluster)
-	
+
 	e.Logger.Fatal(e.Start(":8080"))
 }

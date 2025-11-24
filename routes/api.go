@@ -28,6 +28,7 @@ func Init() *echo.Echo {
 	userGroup.GET("/getprofile", user.UserGetProfile)
 	userGroup.POST("/getprofile/changepassword", user.UserChangePassword)
 	userGroup.GET("/getallproduct", user.UserGetAllProduct)
+	userGroup.GET("/getallproduct/filter/:category_id", user.UserGetFilterCategoryProduct)
 	userGroup.GET("/getdetailproduct/:id", user.UserGetDetailProduct)
 	userGroup.POST("/postaddcart/items", user.UserPostAddOrUpdateCartItem)
 	userGroup.GET("/getcart/items", user.UserGetCart)

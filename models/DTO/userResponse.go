@@ -3,6 +3,7 @@ package DTO
 import "time"
 
 type UserLoginResponse struct {
+	Id    uint   `json:"id"`
 	Email string `json:"email"`
 	Token string `json:"token"`
 }
@@ -20,11 +21,12 @@ type UserProfileResponse struct {
 	Password string `json:"password"`
 }
 type UserGetAllProductsResponse struct {
-	ID     uint   `json:"id"`
-	Nama   string `json:"nama"`
-	Gambar string `json:"gambar"`
-	Harga  int64  `json:"harga"`
-	Stok   int    `json:"stok"`
+	ID         uint   `json:"id"`
+	Nama       string `json:"nama"`
+	Gambar     string `json:"gambar"`
+	Harga      int64  `json:"harga"`
+	Stok       int    `json:"stok"`
+	KategoriId uint   `json:"kategori_id"`
 }
 
 // DTO utama untuk response keranjang

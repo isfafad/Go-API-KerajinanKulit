@@ -150,13 +150,11 @@ func AdminUpdateProduct(c echo.Context) error {
 		return c.JSON(http.StatusInternalServerError, utils.ErrorResponse("Failed to reload updated product"))
 	}
 
-	// Sync TF-IDF
-	log.Println("Menjalankan sync-tfidf")
-	if err := utils.SyncTFIDF(); err != nil {
-		log.Printf("Gagal sync TF-IDF: %v", err)
-	} else {
-		log.Println("TF-IDF berhasil disinkronkan")
-	}
+	go func() {
+		if err := utils.SyncTFIDF(); err != nil {
+			log.Printf("Gagal sync TF-IDF : %v", err)
+		}
+	}()
 
 	response := DTO.AdminAddOrUpdateProductResponse{
 		Nama:       produkDB.Nama,

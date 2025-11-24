@@ -9,6 +9,12 @@ var InternalClient *http.Client
 
 func init() {
 	InternalClient = &http.Client{
-		Timeout: 5 * time.Second,
+		Timeout: 10 * time.Second,
+		Transport: &http.Transport{
+			MaxIdleConns:        100,
+			MaxIdleConnsPerHost: 10,
+			IdleConnTimeout:     90 * time.Second,
+			DisableKeepAlives:   false,
+		},
 	}
 }
