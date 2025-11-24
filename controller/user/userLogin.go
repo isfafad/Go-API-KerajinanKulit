@@ -34,7 +34,6 @@ func Login(c echo.Context) error {
 	token := middleware.CreateToken(int(user.ID), user.Email, false)
 
 	response := DTO.UserLoginResponse{
-		Id:    user.ID,
 		Email: user.Email,
 		Token: token,
 	}
