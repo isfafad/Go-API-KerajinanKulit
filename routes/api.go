@@ -42,6 +42,8 @@ func Init() *echo.Echo {
 	userGroup.POST("/post/order/proofoftransfer/:order_id", user.UserUploadProofOfPayment)
 	userGroup.POST("/send/message/:order_id", user.UserSendMessageChat)
 	userGroup.GET("/chat/history/:order_id", user.UserGetChatHistory)
+	userGroup.POST("/sendc/messagelivechat/:room_id", user.UserSendMessageLivechat)
+	userGroup.GET("/livechat/history/:room_id", user.UserGetLivechatHistory)
 
 	//admin routes
 	e.POST("/admin/login", admin.AdminLogin)
@@ -65,5 +67,7 @@ func Init() *echo.Echo {
 	adminGroup.GET("/category/product", admin.AdminGetCategoryProduct)
 	adminGroup.POST("/send/message/:order_id", admin.AdminSendMessageChat)
 	adminGroup.GET("/chat/history/:order_id", admin.AdminGetChatHistory)
+	adminGroup.POST("/send/messagelivechat/:room_id", admin.AdminSendMessageLivechat)
+	adminGroup.GET("/livechat/history/:room_id", admin.AdminGetLivechatHistory)
 	return e
 }

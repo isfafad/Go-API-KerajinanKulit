@@ -126,3 +126,14 @@ type ChatMessageResponse struct {
 	Sender    ChatSenderInfo `json:"sender"`
 	Receiver  ChatSenderInfo `json:"receiver"`
 }
+
+type LivechatMessage struct {
+	Message string `json:"message" form:"message"`
+}
+
+type LivechatMessageResponse struct {
+	ID        uint           `json:"id"`
+	Content   string         `json:"content"`
+	CreatedAt time.Time      `json:"created_at"`
+	Sender    ChatSenderInfo `json:"sender"`
+}

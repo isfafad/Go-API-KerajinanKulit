@@ -5,19 +5,13 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="1bef77e4-ca6e-4033-bec1-94d8950cc010" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/controller/user/userGetFilterCategoryProduct.go" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/controller/admin/adminGetLivechatHistory.go" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/controller/admin/adminSendMessageLivechat.go" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/controller/user/userGetLivechatHistory.go" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/controller/user/userSendMessageLivechat.go" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app.go" beforeDir="false" afterPath="$PROJECT_DIR$/app.go" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/config/client.go" beforeDir="false" afterPath="$PROJECT_DIR$/config/client.go" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/controller/admin/adminAddProduct.go" beforeDir="false" afterPath="$PROJECT_DIR$/controller/admin/adminAddProduct.go" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/controller/admin/adminDeleteProduct.go" beforeDir="false" afterPath="$PROJECT_DIR$/controller/admin/adminDeleteProduct.go" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/controller/admin/adminLogin.go" beforeDir="false" afterPath="$PROJECT_DIR$/controller/admin/adminLogin.go" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/controller/admin/adminUpdateProduct.go" beforeDir="false" afterPath="$PROJECT_DIR$/controller/admin/adminUpdateProduct.go" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/controller/user/userGetAllProduct.go" beforeDir="false" afterPath="$PROJECT_DIR$/controller/user/userGetAllProduct.go" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/models/DTO/adminResponse.go" beforeDir="false" afterPath="$PROJECT_DIR$/models/DTO/adminResponse.go" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/models/DTO/userResponse.go" beforeDir="false" afterPath="$PROJECT_DIR$/models/DTO/userResponse.go" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/routes/api.go" beforeDir="false" afterPath="$PROJECT_DIR$/routes/api.go" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/utils/sync_tfidf.go" beforeDir="false" afterPath="$PROJECT_DIR$/utils/sync_tfidf.go" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
