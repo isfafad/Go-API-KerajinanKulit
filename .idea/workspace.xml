@@ -5,12 +5,25 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="1bef77e4-ca6e-4033-bec1-94d8950cc010" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/controller/admin/adminGetLivechatHistory.go" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/controller/admin/adminSendMessageLivechat.go" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/controller/user/userGetLivechatHistory.go" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/controller/user/userSendMessageLivechat.go" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/middleware/profile_required.go" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/utils/helpers.go" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/models/DTO/userResponse.go" beforeDir="false" afterPath="$PROJECT_DIR$/models/DTO/userResponse.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/controller/admin/adminGetChatHistory.go" beforeDir="false" afterPath="$PROJECT_DIR$/controller/admin/adminGetChatHistory.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/controller/admin/adminGetHistoryOrder.go" beforeDir="false" afterPath="$PROJECT_DIR$/controller/admin/adminGetHistoryOrder.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/controller/admin/adminGetIncomingAllOrder.go" beforeDir="false" afterPath="$PROJECT_DIR$/controller/admin/adminGetIncomingAllOrder.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/controller/admin/adminGetLivechatHistory.go" beforeDir="false" afterPath="$PROJECT_DIR$/controller/admin/adminGetLivechatHistory.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/controller/admin/adminGetProofOfPayment.go" beforeDir="false" afterPath="$PROJECT_DIR$/controller/admin/adminGetProofOfPayment.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/controller/admin/adminGetReceipt.go" beforeDir="false" afterPath="$PROJECT_DIR$/controller/admin/adminGetReceipt.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/controller/admin/adminGetStatusOrder.go" beforeDir="false" afterPath="$PROJECT_DIR$/controller/admin/adminGetStatusOrder.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/controller/user/userGetAllOrder.go" beforeDir="false" afterPath="$PROJECT_DIR$/controller/user/userGetAllOrder.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/controller/user/userGetChatHistory.go" beforeDir="false" afterPath="$PROJECT_DIR$/controller/user/userGetChatHistory.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/controller/user/userGetLivechatHistory.go" beforeDir="false" afterPath="$PROJECT_DIR$/controller/user/userGetLivechatHistory.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/controller/user/userGetOrderCompleted.go" beforeDir="false" afterPath="$PROJECT_DIR$/controller/user/userGetOrderCompleted.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/controller/user/userGetProfile.go" beforeDir="false" afterPath="$PROJECT_DIR$/controller/user/userGetProfile.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/controller/user/userGetProofOfPayment.go" beforeDir="false" afterPath="$PROJECT_DIR$/controller/user/userGetProofOfPayment.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/controller/user/userRegister.go" beforeDir="false" afterPath="$PROJECT_DIR$/controller/user/userRegister.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/models/DTO/userRequest.go" beforeDir="false" afterPath="$PROJECT_DIR$/models/DTO/userRequest.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/models/User.go" beforeDir="false" afterPath="$PROJECT_DIR$/models/User.go" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/routes/api.go" beforeDir="false" afterPath="$PROJECT_DIR$/routes/api.go" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />

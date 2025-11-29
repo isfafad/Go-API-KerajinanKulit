@@ -29,8 +29,8 @@ func AdminGetReceipt(c echo.Context) error {
 	receiptResponse := DTO.AdminGetHistoryOrderResponse{
 		ID:                 history.ID,
 		Date:               history.CreatedAt.Format("02-01-2006"),
-		Name:               history.UserCustomer.FullName,
-		NoHp:               history.UserCustomer.NoHP,
+		Name:               utils.StringValue(history.UserCustomer.FullName),
+		NoHp:               utils.StringValue(history.UserCustomer.NoHP),
 		MetodePembayaran:   history.MetodePembayaran,
 		TotalOngkir:        history.TotalOngkir,
 		TotalBayar:         history.TotalBayar,

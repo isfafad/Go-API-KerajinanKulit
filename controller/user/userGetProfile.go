@@ -25,8 +25,8 @@ func UserGetProfile(c echo.Context) error {
 	response := DTO.UserProfileResponse{
 		Email:    user.Email,
 		Username: user.Username,
-		FullName: user.FullName,
-		NoHP:     user.NoHP,
+		FullName: utils.StringValue(user.FullName),
+		NoHP:     utils.StringValue(user.NoHP),
 		Password: user.Password,
 	}
 

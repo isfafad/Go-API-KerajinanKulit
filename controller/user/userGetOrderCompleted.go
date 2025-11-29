@@ -38,8 +38,8 @@ func UserGetOrderCompleted(c echo.Context) error {
 		response := DTO.UserAllOrdersResponse{
 			ID:               riwayat_pesanan.ID,
 			Date:             riwayat_pesanan.CreatedAt.Format("02-01-2006"),
-			Name:             riwayat_pesanan.UserCustomer.FullName,
-			NoHp:             riwayat_pesanan.UserCustomer.NoHP,
+			Name:             utils.StringValue(riwayat_pesanan.UserCustomer.FullName),
+			NoHp:             utils.StringValue(riwayat_pesanan.UserCustomer.NoHP),
 			MetodePembayaran: riwayat_pesanan.MetodePembayaran,
 			TotalOngkir:      riwayat_pesanan.TotalOngkir,
 			TotalBayar:       riwayat_pesanan.TotalBayar,

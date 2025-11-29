@@ -74,7 +74,7 @@ func AdminGetChatHistory(c echo.Context) error {
 		}
 		if senderExists {
 			senderInfo.Username = sender.Username
-			senderInfo.FullName = sender.FullName
+			senderInfo.FullName = utils.StringValue(sender.FullName)
 			senderInfo.Email = sender.Email
 		}
 
@@ -83,7 +83,7 @@ func AdminGetChatHistory(c echo.Context) error {
 		}
 		if receiverExists {
 			receiverInfo.Username = receiver.Username
-			receiverInfo.FullName = receiver.FullName
+			receiverInfo.FullName = utils.StringValue(receiver.FullName)
 			receiverInfo.Email = receiver.Email
 		}
 

@@ -73,7 +73,7 @@ func AdminGetLivechatHistory(c echo.Context) error {
 		}
 		if user, ok := userMap[lc.UserID]; ok {
 			senderInfo.Username = user.Username
-			senderInfo.FullName = user.FullName
+			senderInfo.FullName = utils.StringValue(user.FullName)
 			senderInfo.Email = user.Email
 		}
 

@@ -33,8 +33,8 @@ func Init() *echo.Echo {
 	userGroup.POST("/postaddcart/items", user.UserPostAddOrUpdateCartItem)
 	userGroup.GET("/getcart/items", user.UserGetCart)
 	userGroup.DELETE("/deletecart/items/:product_id", user.UserDeleteCartItem)
-	userGroup.POST("/postcod/order/:keranjang_id", user.UserCreateOrderWithCod)
-	userGroup.GET("/getshipping/order/:keranjang_id", user.UserGetShipping)
+	userGroup.POST("/postcod/order/:keranjang_id", user.UserCreateOrderWithCod, middleware.ProfileRequired())
+	userGroup.GET("/getshipping/order/:keranjang_id", user.UserGetShipping, middleware.ProfileRequired())
 	userGroup.POST("/postshipping/order/:keranjang_id", user.UserCreateOrderWithShipping)
 	userGroup.GET("/getallorder", user.UserGetAllOrder)
 	userGroup.GET("/getallorder/completed", user.UserGetOrderCompleted)
@@ -42,7 +42,7 @@ func Init() *echo.Echo {
 	userGroup.POST("/post/order/proofoftransfer/:order_id", user.UserUploadProofOfPayment)
 	userGroup.POST("/send/message/:order_id", user.UserSendMessageChat)
 	userGroup.GET("/chat/history/:order_id", user.UserGetChatHistory)
-	userGroup.POST("/sendc/messagelivechat/:room_id", user.UserSendMessageLivechat)
+	userGroup.POST("/send/messagelivechat/:room_id", user.UserSendMessageLivechat)
 	userGroup.GET("/livechat/history/:room_id", user.UserGetLivechatHistory)
 
 	//admin routes

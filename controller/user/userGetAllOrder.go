@@ -72,8 +72,8 @@ func UserGetAllOrder(c echo.Context) error {
 		response := DTO.UserAllOrdersResponse{
 			ID:               pesanan.ID,
 			Date:             pesanan.CreatedAt.Format("02-01-2006"),
-			Name:             pesanan.User.FullName,
-			NoHp:             pesanan.User.NoHP,
+			Name:             utils.StringValue(pesanan.User.FullName),
+			NoHp:             utils.StringValue(pesanan.User.NoHP),
 			MetodePembayaran: pesanan.MetodePembayaran,
 			TotalOngkir:      pesanan.TotalOngkir,
 			TotalBayar:       pesanan.TotalBayar,

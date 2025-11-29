@@ -74,13 +74,13 @@ func UserGetChatHistory(c echo.Context) error {
 			Sender: DTO.ChatSenderInfo{
 				ID:       sender.ID,
 				Username: sender.Username,
-				FullName: sender.FullName,
+				FullName: utils.StringValue(sender.FullName),
 				Email:    sender.Email,
 			},
 			Receiver: DTO.ChatSenderInfo{
 				ID:       receiver.ID,
 				Username: receiver.Username,
-				FullName: receiver.FullName,
+				FullName: utils.StringValue(receiver.FullName),
 				Email:    receiver.Email,
 			},
 		})
