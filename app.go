@@ -44,5 +44,9 @@ func main() {
 
 	config.InitPusher(appID, key, secret, cluster)
 
+	if err := config.InitFCM(); err != nil {
+		log.Fatalf("Failed to initialize FCM: %v", err)
+	}
+
 	e.Logger.Fatal(e.Start(":8080"))
 }

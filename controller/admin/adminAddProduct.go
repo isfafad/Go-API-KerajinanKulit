@@ -99,6 +99,37 @@ func AdminAddProduct(c echo.Context) error {
 		}
 	}()
 
+	//Kirim Notifikasi FCM
+	go func() {
+		// Ambil semua device tokens dari user aktif
+		var deviceTokens []models.DeviceToken
+		if err := config.DB.Where("device_token IS NOT NULL AND device_token != ''").
+			Find(&deviceTokens).Error; err != nil {
+			log.Printf("Error fetching device tokens: %v", err)
+			return
+		}
+
+		// Extract token strings
+		var tokens []string
+		for _, dt := range deviceTokens {
+			if dt.DeviceToken != "" {
+				tokens = append(tokens, dt.DeviceToken)
+			}
+		}
+
+		if len(tokens) > 0 {
+			title := "Produk Baru Tersedia! 🎉"
+			body := fmt.Sprintf("%s - Rp %.0f", produkDB.Nama, produkDB.Harga)
+			productID := fmt.Sprintf("%d", produkDB.ID)
+
+			if err := config.SendNotificationToMultipleDevices(tokens, title, body, productID); err != nil {
+				log.Printf("Error sending notification: %v", err)
+			}
+		} else {
+			log.Println("No device tokens to send notification")
+		}
+	}()
+
 	response := DTO.AdminAddOrUpdateProductResponse{
 		Nama:       produkDB.Nama,
 		Harga:      produkDB.Harga,

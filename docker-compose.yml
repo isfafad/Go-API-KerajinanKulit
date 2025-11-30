@@ -1,7 +1,10 @@
 services:
   # Layanan 1: Aplikasi Go Anda
   go-app:
-    build: ./Go-API-KerajinanKulit
+    build:
+      context: ./Go-API-KerajinanKulit
+        # Baris ini kuncinya: Memakai jaringan host saat build agar tidak timeout saat download library
+      network: host
     container_name: go_backend
     restart: unless-stopped
     ports:
@@ -57,6 +60,7 @@ services:
     build:
       context: ./Fast-API-TfIdfandCosineRecommendation # Path ke folder FastAPI Anda
       dockerfile: DockerFile # Nama file Docker Anda
+      network: host
     container_name: fastapi_recommender_service
     ports:
       - "8000:8000" # Sesuai dengan Dockerfile Anda

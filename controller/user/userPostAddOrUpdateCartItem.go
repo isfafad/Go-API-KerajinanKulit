@@ -122,6 +122,7 @@ func UserPostAddOrUpdateCartItem(c echo.Context) error {
 				Harga:     item.Produk.Harga,
 				BeratGram: item.Produk.BeratGram,
 				Gambar:    item.Produk.Gambar,
+				Stok:      item.Produk.Stok,
 			},
 		})
 	}

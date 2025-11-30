@@ -54,6 +54,7 @@ type CartProductResponse struct {
 	Harga     int64  `json:"harga"`
 	BeratGram int    `json:"berat_gram"`
 	Gambar    string `json:"gambar"`
+	Stok      int    `json:"stok"`
 }
 
 type UserShippingResponse struct {

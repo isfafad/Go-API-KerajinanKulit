@@ -44,6 +44,8 @@ func Init() *echo.Echo {
 	userGroup.GET("/chat/history/:order_id", user.UserGetChatHistory)
 	userGroup.POST("/send/messagelivechat/:room_id", user.UserSendMessageLivechat)
 	userGroup.GET("/livechat/history/:room_id", user.UserGetLivechatHistory)
+	userGroup.POST("/device-token", user.SaveDeviceToken)
+	userGroup.DELETE("/device-token", user.RemoveDeviceToken)
 
 	//admin routes
 	e.POST("/admin/login", admin.AdminLogin)

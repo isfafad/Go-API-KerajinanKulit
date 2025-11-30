@@ -12,6 +12,8 @@ RUN go mod download
 # (Ini akan menyalin app.go, controller/, models/, dll)
 COPY . .
 
+COPY serviceAccountKey3.json ./serviceAccountKey.json
+
 # Build/compile aplikasi Go Anda
 # Kita target "." (direktori saat ini) karena app.go ada di root
 RUN CGO_ENABLED=0 GOOS=linux go build -o /app/main .
@@ -23,6 +25,8 @@ WORKDIR /app
 
 # Hanya salin hasil build (file 'main') dari tahap 1
 COPY --from=builder /app/main .
+
+COPY --from=builder /app/serviceAccountKey.json ./serviceAccountKey.json
 
 # BUAT folder uploads di dalam container
 # Folder ini akan kita "pasang" ke volume agar datanya awet
