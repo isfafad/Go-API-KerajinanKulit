@@ -10,7 +10,7 @@ import (
 	"strconv"
 )
 
-func AdminGetReceipt(c echo.Context) error {
+func AdminGetReceiptOrder(c echo.Context) error {
 	historyIDStr := c.Param("history_id")
 	if historyIDStr == "" {
 		return c.JSON(http.StatusBadRequest, utils.ErrorResponse("History Id is required"))

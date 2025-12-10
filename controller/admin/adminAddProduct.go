@@ -119,7 +119,7 @@ func AdminAddProduct(c echo.Context) error {
 
 		if len(tokens) > 0 {
 			title := "Produk Baru Tersedia! 🎉"
-			body := fmt.Sprintf("%s - Rp %.0f", produkDB.Nama, produkDB.Harga)
+			body := fmt.Sprintf("%s - Rp %d", produkDB.Nama, produkDB.Harga)
 			productID := fmt.Sprintf("%d", produkDB.ID)
 
 			if err := config.SendNotificationToMultipleDevices(tokens, title, body, productID); err != nil {

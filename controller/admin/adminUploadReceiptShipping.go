@@ -8,6 +8,7 @@ import (
 	"fmt"
 	"github.com/labstack/echo/v4"
 	"io"
+	"log"
 	"net/http"
 	"os"
 	"path/filepath"
@@ -16,7 +17,7 @@ import (
 	"time"
 )
 
-func AdminUploadReceipt(c echo.Context) error {
+func AdminUploadReceiptShipping(c echo.Context) error {
 	var uploadReceiptRequest DTO.AdminUploadReceiptRequest
 
 	if err := c.Bind(&uploadReceiptRequest); err != nil {
@@ -36,7 +37,7 @@ func AdminUploadReceipt(c echo.Context) error {
 	// Ambil file dari form-data dengan key "gambar"
 	file, err := c.FormFile("foto_resi")
 	if err != nil {
-		return c.JSON(http.StatusBadRequest, utils.ErrorResponse("Gambar wajib diupload"))
+		return c.JSON(http.StatusBadRequest, utils.ErrorResponse("Foto wajib diupload"))
 	}
 
 	// Validasi ekstensi file
@@ -85,20 +86,24 @@ func AdminUploadReceipt(c echo.Context) error {
 	}
 
 	// Simpan path relatif ke database
-	gambarPath := filepath.Join("receipt", filename)
+	gambarPath := filepath.ToSlash(filepath.Join("receipt", filename))
 
-	// Update pesanan di database
+	log.Printf("Gambar disimpan di: %s", uploadPath)
+	log.Printf("Path yang disimpan ke DB: %s", gambarPath)
+
+	// Cari pesanan
 	var pesanan models.Pesanan
 	if err := config.DB.Where("id = ?", orderID).First(&pesanan).Error; err != nil {
 		return c.JSON(http.StatusNotFound, utils.ErrorResponse("Order not found"))
 	}
 
-	if err := config.DB.Model(&pesanan).Updates(models.Pesanan{
-		NoResi:   uploadReceiptRequest.NoResi,
-		FotoResi: gambarPath,
-		Status:   "Pengiriman",
-	}).Error; err != nil {
-		return c.JSON(http.StatusInternalServerError, utils.ErrorResponse("Failed to update status order"))
+	// Update dan SIMPAN ke database
+	pesanan.NoResi = uploadReceiptRequest.NoResi
+	pesanan.FotoResi = &gambarPath
+	pesanan.Status = "Pengiriman"
+
+	if err := config.DB.Save(&pesanan).Error; err != nil {
+		return c.JSON(http.StatusInternalServerError, utils.ErrorResponse("Failed to update order"))
 	}
 
 	return c.JSON(http.StatusOK, utils.SuccessResponse("Proof uploaded successfully", map[string]interface{}{
