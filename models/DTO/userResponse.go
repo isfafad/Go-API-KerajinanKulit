@@ -138,3 +138,11 @@ type LivechatMessageResponse struct {
 	CreatedAt time.Time      `json:"created_at"`
 	Sender    ChatSenderInfo `json:"sender"`
 }
+
+type UserReceiptShippingResponse struct {
+	Tanggal    string `json:"tanggal"`
+	Fullname   string `json:"fullname"`
+	TotalHarga int64  `json:"total_bayar"`
+	FotoResi   string `json:"foto_resi"`
+	NoResi     string `json:"no_resi"`
+}

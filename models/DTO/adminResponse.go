@@ -83,3 +83,11 @@ type ItemHistoryOrderResponse struct {
 	Jumlah      int    `json:"jumlah"`
 	HargaSatuan int64  `json:"harga_satuan"`
 }
+
+type AdminReceiptShippingResponse struct {
+	IDPesanan uint   `json:"id_pesanan"`
+	Tanggal   string `json:"tanggal"`
+	Fullname  string `json:"fullname"`
+	NomorResi string `json:"no_resi"`
+	FotoResi  string `json:"foto_resi"`
+}

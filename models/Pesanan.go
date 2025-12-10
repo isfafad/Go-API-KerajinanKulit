@@ -10,8 +10,8 @@ type Pesanan struct {
 	MetodePembayaran string    `gorm:"type:varchar(255);not null;default:'belumditentukan'"`
 	BuktiTransfer    string    `gorm:"column:bukti_transfer;type:varchar(255)"`
 	Status           string    `gorm:"type:varchar(255);not null;default:'pending'"`
-	NoResi           string    `gorm:"column:no_resi;type:varchar(255)"`
-	FotoResi         string    `gorm:"column:foto_resi;type:varchar(255)"`
+	NoResi           *string   `gorm:"column:no_resi;type:varchar(255);null"`
+	FotoResi         *string   `gorm:"column:foto_resi;type:varchar(255);null"`
 	CreatedAt        time.Time `gorm:"autoCreateTime"`
 	UpdatedAt        time.Time `gorm:"autoUpdateTime"`
 

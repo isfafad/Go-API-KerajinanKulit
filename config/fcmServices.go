@@ -8,6 +8,8 @@ import (
 	"google.golang.org/api/option"
 	"log"
 	"os"
+	"sync"
+	"time"
 )
 
 var FCMClient *messaging.Client
@@ -49,49 +51,56 @@ func SendNotificationToMultipleDevices(tokens []string, title, body, productID s
 		return fmt.Errorf("FCM client is not initialized")
 	}
 
-	log.Printf("Sending notification to %d devices", len(tokens))
-	log.Printf("Title: %s, Body: %s, ProductID: %s", title, body, productID)
+	log.Printf("📤 Sending notification to %d devices", len(tokens))
 
-	message := &messaging.MulticastMessage{
-		Notification: &messaging.Notification{
-			Title: title,
-			Body:  body,
-		},
-		Data: map[string]string{
-			"product_id":   productID,
-			"type":         "new_product",
-			"click_action": "OPEN_PRODUCT_DETAIL",
-		},
-		Tokens: tokens,
-	}
+	var wg sync.WaitGroup
+	successCount := 0
+	failureCount := 0
+	var mu sync.Mutex
 
-	ctx := context.Background()
-	br, err := FCMClient.SendMulticast(ctx, message)
-	if err != nil {
-		log.Printf("Error sending FCM: %v", err)
+	// Kirim parallel dengan goroutines (maksimal 10 concurrent)
+	semaphore := make(chan struct{}, 10)
 
-		// Log lebih detail
-		if br != nil {
-			log.Printf("Success count: %d, Failure count: %d", br.SuccessCount, br.FailureCount)
-			for idx, resp := range br.Responses {
-				if !resp.Success {
-					log.Printf("Token %d failed: %v", idx, resp.Error)
-				}
+	for _, token := range tokens {
+		wg.Add(1)
+		semaphore <- struct{}{} // Limit concurrent requests
+
+		go func(t string) {
+			defer wg.Done()
+			defer func() { <-semaphore }()
+
+			message := &messaging.Message{
+				Notification: &messaging.Notification{
+					Title: title,
+					Body:  body,
+				},
+				Data: map[string]string{
+					"product_id":   productID,
+					"type":         "new_product",
+					"click_action": "OPEN_PRODUCT_DETAIL",
+				},
+				Token: t,
 			}
-		}
 
-		return err
-	}
+			ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+			defer cancel()
 
-	log.Printf("Successfully sent %d messages, Failed: %d", br.SuccessCount, br.FailureCount)
+			response, err := FCMClient.Send(ctx, message)
 
-	if br.FailureCount > 0 {
-		for idx, resp := range br.Responses {
-			if !resp.Success {
-				log.Printf("Failed token [%d]: %s, Error: %v", idx, tokens[idx], resp.Error)
+			mu.Lock()
+			if err != nil {
+				failureCount++
+				log.Printf("❌ Failed to send to token %s: %v", t[:20]+"...", err)
+			} else {
+				successCount++
+				log.Printf("✓ Sent to device: %s", response)
 			}
-		}
+			mu.Unlock()
+		}(token)
 	}
 
+	wg.Wait()
+
+	log.Printf("✅ Notification sent: Success=%d, Failed=%d", successCount, failureCount)
 	return nil
 }

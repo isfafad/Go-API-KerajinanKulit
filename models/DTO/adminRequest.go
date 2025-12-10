@@ -19,6 +19,6 @@ type AdminConfirmPaymentRequest struct {
 }
 
 type AdminUploadReceiptRequest struct {
-	NoResi   string `json:"no_resi" form:"no_resi"`
-	FotoResi string `json:"foto_resi" form:"foto_resi"`
+	NoResi   *string `json:"no_resi" form:"no_resi"`
+	FotoResi *string `json:"foto_resi" form:"foto_resi"`
 }
