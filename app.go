@@ -19,7 +19,6 @@ func main() {
 	config.ConnectDB()
 
 	config.AutoMigrate()
-
 	go func() {
 		if err := utils.SyncTFIDF(); err != nil {
 			log.Printf("Gagal sync TF-IDF saat startup: %v", err)

@@ -10,3 +10,10 @@ func StringValue(s *string) string {
 func StringPointer(s string) *string {
 	return &s
 }
+
+func StringPtr(s string) *string {
+	if s == "" {
+		return nil
+	}
+	return &s
+}

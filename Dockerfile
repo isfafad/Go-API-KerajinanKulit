@@ -12,7 +12,7 @@ RUN go mod download
 # (Ini akan menyalin app.go, controller/, models/, dll)
 COPY . .
 
-COPY serviceAccountKey3.json ./serviceAccountKey.json
+COPY serviceAccountKey.json ./serviceAccountKey.json
 
 # Build/compile aplikasi Go Anda
 # Kita target "." (direktori saat ini) karena app.go ada di root

@@ -8,9 +8,10 @@ import (
 	"github.com/labstack/echo/v4"
 	"net/http"
 	"strconv"
+	"time"
 )
 
-func AdminGetReceiptOrder(c echo.Context) error {
+func AdminGetOneReceiptOrder(c echo.Context) error {
 	historyIDStr := c.Param("history_id")
 	if historyIDStr == "" {
 		return c.JSON(http.StatusBadRequest, utils.ErrorResponse("History Id is required"))
@@ -26,6 +27,11 @@ func AdminGetReceiptOrder(c echo.Context) error {
 		return c.JSON(http.StatusNotFound, utils.ErrorResponse("History order not found"))
 	}
 
+	//Perubahan ke WIB, karena server tidak selalu berada di Indo
+	wib := time.FixedZone("WIB", 7*3600)
+	createdAtWIB := history.CreatedAt.In(wib)
+	createdAtTimeOnly := createdAtWIB.Format("15:04:05")
+
 	receiptResponse := DTO.AdminGetHistoryOrderResponse{
 		ID:                 history.ID,
 		Date:               history.CreatedAt.Format("02-01-2006"),
@@ -36,6 +42,8 @@ func AdminGetReceiptOrder(c echo.Context) error {
 		TotalBayar:         history.TotalBayar,
 		TotalBarang:        history.TotalBarang,
 		Alamat:             history.OngkosKirim.AlamatLengkap,
+		IDPesanan:          history.PesananID,
+		Time:               createdAtTimeOnly,
 		ItemPesananSelesai: []DTO.ItemHistoryOrderResponse{},
 	}
 

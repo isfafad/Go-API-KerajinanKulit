@@ -26,10 +26,18 @@ func AdminGetStatusOrder(c echo.Context) error {
 		return c.JSON(http.StatusNotFound, utils.ErrorResponse("Order not found"))
 	}
 
+	var statusPesananSelesai string
+	if pesanan.Status == "Diterima" || pesanan.Status == "Gagal" {
+		statusPesananSelesai = pesanan.Status
+	} else {
+		statusPesananSelesai = ""
+	}
+
 	response := DTO.AdminOrderGiveResponse{
 		ID:       pesanan.ID,
 		Tanggal:  pesanan.CreatedAt.Format("02-01-2006"),
 		Fullname: utils.StringValue(pesanan.User.FullName),
+		Status:   statusPesananSelesai,
 	}
 
 	return c.JSON(http.StatusOK, utils.SuccessResponse("Order info for proof", response))

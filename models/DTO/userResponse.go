@@ -84,6 +84,7 @@ type UserAllOrdersResponse struct {
 	TotalOngkir      int64               `json:"total_ongkir"`
 	TotalBayar       int64               `json:"total_bayar"`
 	Status           string              `json:"status"`
+	Alamat           string              `json:"alamat"`
 	ItemPesanan      []ItemOrderResponse `json:"item_pesanan"`
 }
 
@@ -145,4 +146,11 @@ type UserReceiptShippingResponse struct {
 	TotalHarga int64  `json:"total_bayar"`
 	FotoResi   string `json:"foto_resi"`
 	NoResi     string `json:"no_resi"`
+}
+
+type UserEditProfileResponse struct {
+	Email    string `json:"email"`
+	Username string `json:"username"`
+	Fullname string `json:"fullname"`
+	NoHp     string `json:"no_hp"`
 }

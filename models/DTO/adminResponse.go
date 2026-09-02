@@ -15,10 +15,12 @@ type AdminAddOrUpdateProductResponse struct {
 }
 
 type AdminGetAllProductsResponse struct {
-	ID     uint   `json:"id"`
-	Nama   string `json:"nama"`
-	Gambar string `json:"gambar"`
-	Harga  int64  `json:"harga"`
+	ID         uint   `json:"id"`
+	Nama       string `json:"nama"`
+	Gambar     string `json:"gambar"`
+	Harga      int64  `json:"harga"`
+	Stok       int    `json:"stok"`
+	KategoriId uint   `json:"kategori_id"`
 }
 
 type AdminGetUpdateProductResponse struct {
@@ -61,6 +63,7 @@ type AdminOrderGiveResponse struct {
 	ID       uint   `json:"id"`
 	Tanggal  string `json:"tanggal"`
 	Fullname string `json:"fullname"`
+	Status   string `json:"status"`
 }
 
 type AdminGetHistoryOrderResponse struct {
@@ -75,6 +78,7 @@ type AdminGetHistoryOrderResponse struct {
 	TotalBarang        int64                      `json:"total_barang"`
 	Alamat             string                     `json:"alamat"`
 	Status             string                     `json:"status"`
+	Time               string                     `json:"created_at"`
 	ItemPesananSelesai []ItemHistoryOrderResponse `json:"item_pesanan_selesai"`
 }
 

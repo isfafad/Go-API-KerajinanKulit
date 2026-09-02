@@ -35,3 +35,10 @@ type UserAddShippingRequest struct {
 type ChatMessage struct {
 	Message string `json:"message" form:"message"`
 }
+
+type UserEditProfile struct {
+	Username string `json:"username" form:"username"`
+	FullName string `json:"fullname" form:"fullname"`
+	Email    string `json:"email" form:"email"`
+	NoHP     string `json:"no_hp" form:"no_hp"`
+}

@@ -14,7 +14,7 @@ func AdminGetAllProduct(c echo.Context) error {
 	var produk []DTO.AdminGetAllProductsResponse
 
 	if err := config.DB.Model(&models.Produk{}).
-		Select("id, nama, gambar, harga").
+		Select("id, nama, gambar, harga, stok, kategori_id").
 		Find(&produk).Error; err != nil {
 		return c.JSON(http.StatusInternalServerError, utils.ErrorResponse("Failed to retrieve product data"))
 	}

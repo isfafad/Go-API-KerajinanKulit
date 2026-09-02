@@ -25,11 +25,7 @@ services:
       - PUSHER_SECRET=e43225d66295fb8dea9b
       - PUSHER_CLUSTER=ap1
     volumes:
-      # PENTING:
-      # "Pasang" volume bernama 'go-uploads'
-      # ke folder '/app/uploads' di dalam container.
-      # Data Anda akan AMAN di sini.
-      - go-uploads:/app/uploads
+      - ./Go-API-KerajinanKulit/uploads:/app/uploads
     depends_on:
       # Suruh Go menunggu sampai DB 'sehat'
       postgres-db:
@@ -74,6 +70,43 @@ services:
         condition: service_healthy # Menunggu database siap
     networks:
       - app-network
+
+  # 4. LAYANAN NGINX  PROXY
+  nginx-proxy:
+    image: nginx:alpine
+    container_name: nginx_proxy
+    restart: unless-stopped
+    ports:
+      - "80:80"   # HTTP
+      - "443:443" # HTTPS (jika pakai SSL)
+    volumes:
+      - ./nginx/conf.d:/etc/nginx/conf.d:ro  # Custom config
+      - ./nginx/certs:/etc/nginx/certs:ro    # SSL certificates (opsional)
+    depends_on:
+      - astro-portfolio
+      - go-app
+      - fastapi-recommender
+    networks:
+      - app-network
+
+  # 5. ASTRO PORTFOLIO (Static Site)
+  astro-portfolio:
+      build:
+        context: ./astro-portfolio  # ← Path ke folder Astro Anda
+        dockerfile: Dockerfile.astro
+      container_name: astro_portfolio
+      restart: unless-stopped
+      # Tidak perlu expose port ke host, cukup ke internal network
+      expose:
+        - "80"
+      networks:
+        - app-network
+      # Optional: healthcheck
+      healthcheck:
+        test: [ "CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:80/" ]
+        interval: 10s
+        timeout: 5s
+        retries: 3
 
 networks:
   app-network:

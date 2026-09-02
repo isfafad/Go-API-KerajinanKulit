@@ -5,23 +5,31 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="1bef77e4-ca6e-4033-bec1-94d8950cc010" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/uploads/products/1765165338249622900_Tambah produk.jpg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/uploads/products/1765165681977480300_Tambah produk.jpg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/uploads/proof_of_payment/1765258136920873400_contoh bukti transfer.jpg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/uploads/receipt/1765258315634616000_contoh resi pengiriman.jpg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/uploads/receipt/1765380869297877300_contoh resi pengiriman 2.jpg" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/copilot.data.migration.agent.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/copilot.data.migration.ask.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/copilot.data.migration.ask2agent.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/copilot.data.migration.edit.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/controller/admin/adminGenerateHistoryPDF.go" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/controller/admin/adminGetFilterCategoryProduct.go" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/controller/user/userEditProfile.go" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/utils/formatRupiah.go" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/config/fcmServices.go" beforeDir="false" afterPath="$PROJECT_DIR$/config/fcmServices.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Dockerfile" beforeDir="false" afterPath="$PROJECT_DIR$/Dockerfile" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app.go" beforeDir="false" afterPath="$PROJECT_DIR$/app.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/controller/admin/adminCreateStatusOrder.go" beforeDir="false" afterPath="$PROJECT_DIR$/controller/admin/adminCreateStatusOrder.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/controller/admin/adminGetAllProduct.go" beforeDir="false" afterPath="$PROJECT_DIR$/controller/admin/adminGetAllProduct.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/controller/admin/adminGetReceiptOrder.go" beforeDir="false" afterPath="$PROJECT_DIR$/controller/admin/adminGetOneReceiptOrder.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/controller/admin/adminGetStatusOrder.go" beforeDir="false" afterPath="$PROJECT_DIR$/controller/admin/adminGetStatusOrder.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/controller/user/userGetAllOrder.go" beforeDir="false" afterPath="$PROJECT_DIR$/controller/user/userGetAllOrder.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/controller/user/userGetOrderCompleted.go" beforeDir="false" afterPath="$PROJECT_DIR$/controller/user/userGetOrderCompleted.go" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/docker-compose.yml" beforeDir="false" afterPath="$PROJECT_DIR$/docker-compose.yml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/models/DTO/adminRequest.go" beforeDir="false" afterPath="$PROJECT_DIR$/models/DTO/adminRequest.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/go.mod" beforeDir="false" afterPath="$PROJECT_DIR$/go.mod" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/go.sum" beforeDir="false" afterPath="$PROJECT_DIR$/go.sum" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/models/DTO/adminResponse.go" beforeDir="false" afterPath="$PROJECT_DIR$/models/DTO/adminResponse.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/models/DTO/userRequest.go" beforeDir="false" afterPath="$PROJECT_DIR$/models/DTO/userRequest.go" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/models/DTO/userResponse.go" beforeDir="false" afterPath="$PROJECT_DIR$/models/DTO/userResponse.go" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/models/Pesanan.go" beforeDir="false" afterPath="$PROJECT_DIR$/models/Pesanan.go" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/models/RiwayatPesanan.go" beforeDir="false" afterPath="$PROJECT_DIR$/models/RiwayatPesanan.go" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/models/User.go" beforeDir="false" afterPath="$PROJECT_DIR$/models/User.go" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/routes/api.go" beforeDir="false" afterPath="$PROJECT_DIR$/routes/api.go" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/test_fcm.go" beforeDir="false" afterPath="$PROJECT_DIR$/test_fcm.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/utils/helpers.go" beforeDir="false" afterPath="$PROJECT_DIR$/utils/helpers.go" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -59,15 +67,16 @@
     &quot;git-widget-placeholder&quot;: &quot;main&quot;,
     &quot;go.import.settings.migrated&quot;: &quot;true&quot;,
     &quot;go.sdk.automatically.set&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;D:/010.PemWebndUI/000.Github/Go-API-KerajinanKulit&quot;,
+    &quot;last_opened_file_path&quot;: &quot;D:/010.PemWebndUI/000.Github/Go-API-KerajinanKulit/controller/admin&quot;,
     &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
     &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
     &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.editor&quot;
+    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.pluginManager&quot;
   }
 }</component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="D:\010.PemWebndUI\000.Github\Go-API-KerajinanKulit\controller\admin" />
       <recent name="D:\010.PemWebndUI\000.Github\Go-API-KerajinanKulit" />
       <recent name="D:\010.PemWebndUI\000.Github\Go-API-KerajinanKulit\config" />
       <recent name="D:\010.PemWebndUI\000.Github\Go-API-KerajinanKulit\controller" />
@@ -91,5 +100,13 @@
   </component>
   <component name="VgoProject">
     <settings-migrated>true</settings-migrated>
+  </component>
+  <component name="github-copilot-workspace">
+    <instructionFileLocations>
+      <option value=".github/instructions" />
+    </instructionFileLocations>
+    <promptFileLocations>
+      <option value=".github/prompts" />
+    </promptFileLocations>
   </component>
 </project>
