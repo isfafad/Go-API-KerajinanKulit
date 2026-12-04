@@ -19,13 +19,20 @@ func InitFCM() error {
 	pwd, _ := os.Getwd()
 	log.Printf("Current directory: %s", pwd)
 
-	opt := option.WithCredentialsFile("serviceAccountKey.json")
-	// Tambahkan config dengan Project ID
-	config := &firebase.Config{
-		ProjectID: "go-kerajinan-kulit", // Sesuaikan dengan Project ID dari Firebase Console
+	credFile := os.Getenv("FIREBASE_CREDENTIALS_FILE")
+	if credFile == "" {
+		credFile = "serviceAccountKey.json"
 	}
 
-	app, err := firebase.NewApp(context.Background(), config, opt)
+	opt := option.WithCredentialsFile(credFile)
+	var fbConfig *firebase.Config
+	if projectID := os.Getenv("FIREBASE_PROJECT_ID"); projectID != "" {
+		fbConfig = &firebase.Config{
+			ProjectID: projectID,
+		}
+	}
+
+	app, err := firebase.NewApp(context.Background(), fbConfig, opt)
 	if err != nil {
 		return fmt.Errorf("error initializing app: %v", err)
 	}

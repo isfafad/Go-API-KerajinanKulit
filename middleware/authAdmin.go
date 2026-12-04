@@ -30,7 +30,7 @@ func AuthorizationAdmin(next echo.HandlerFunc) echo.HandlerFunc {
 			if _, ok := token.Method.(*jwt.SigningMethodHMAC); !ok {
 				return nil, fmt.Errorf("unexpected signing method: %v", token.Header["alg"])
 			}
-			return []byte("1234"), nil // secret key
+			return getJWTSecret(), nil // secret key dari environment variable
 		})
 
 		if err != nil {

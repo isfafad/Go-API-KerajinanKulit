@@ -8,11 +8,8 @@ COPY go.mod go.sum ./
 # Unduh semua library/dependency
 RUN go mod download
 
-# Salin semua sisa kode project Anda
-# (Ini akan menyalin app.go, controller/, models/, dll)
+# Salin semua sisa kode project Anda (kredensial sensitif diabaikan oleh .dockerignore)
 COPY . .
-
-COPY serviceAccountKey.json ./serviceAccountKey.json
 
 # Build/compile aplikasi Go Anda
 # Kita target "." (direktori saat ini) karena app.go ada di root
@@ -26,7 +23,8 @@ WORKDIR /app
 # Hanya salin hasil build (file 'main') dari tahap 1
 COPY --from=builder /app/main .
 
-COPY --from=builder /app/serviceAccountKey.json ./serviceAccountKey.json
+# Catatan: serviceAccountKey.json dimount via volume di docker-compose.yml
+# agar kredensial Firebase tidak tertanam permanen di dalam Docker image.
 
 # BUAT folder uploads di dalam container
 # Folder ini akan kita "pasang" ke volume agar datanya awet

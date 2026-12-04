@@ -29,7 +29,10 @@ func main() {
 
 	e.Static("/images", "uploads")
 
-	os.Getenv("PORT")
+	port := os.Getenv("PORT")
+	if port == "" {
+		port = "8080"
+	}
 
 	go func() {
 		log.Println("Menjalankan expired order (background job)")
@@ -47,5 +50,5 @@ func main() {
 		log.Fatalf("Failed to initialize FCM: %v", err)
 	}
 
-	e.Logger.Fatal(e.Start(":8080"))
+	e.Logger.Fatal(e.Start(":" + port))
 }

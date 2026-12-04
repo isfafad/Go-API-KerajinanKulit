@@ -1,0 +1,15 @@
+.git
+.gitignore
+.idea
+.env
+.env.*
+*serviceAccount*.json
+*firebase-adminsdk*.json
+google-services.json
+*.pem
+*.key
+*.p12
+*.crt
+docker-compose.yml
+README.md
+uploads/

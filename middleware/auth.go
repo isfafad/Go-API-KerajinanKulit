@@ -2,13 +2,24 @@ package middleware
 
 import (
 	"fmt"
+	"log"
 	"net/http"
+	"os"
 	"time"
 
 	"github.com/golang-jwt/jwt/v5"
 	"github.com/labstack/echo/v4"
 	"golang.org/x/crypto/bcrypt"
 )
+
+func getJWTSecret() []byte {
+	secret := os.Getenv("JWT_SECRET")
+	if secret == "" {
+		log.Println("PERINGATAN: JWT_SECRET belum diatur di environment/.env. Segera atur JWT_SECRET untuk keamanan produksi.")
+		return []byte("dev-jwt-secret-change-me")
+	}
+	return []byte(secret)
+}
 
 type jwtCustomClaims struct {
 	ID      uint   `json:"id"`
@@ -26,7 +37,7 @@ func CreateToken(userId int, email string, isAdmin bool) string {
 	payloadParser.IsAdmin = isAdmin
 
 	token := jwt.NewWithClaims(jwt.SigningMethodHS256, payloadParser)
-	t, _ := token.SignedString([]byte("1234"))
+	t, _ := token.SignedString(getJWTSecret())
 	return t
 }
 

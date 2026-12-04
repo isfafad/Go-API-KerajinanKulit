@@ -3,31 +3,34 @@ services:
   go-app:
     build:
       context: ./Go-API-KerajinanKulit
-        # Baris ini kuncinya: Memakai jaringan host saat build agar tidak timeout saat download library
+      # Memakai jaringan host saat build agar tidak timeout saat download library
       network: host
     container_name: go_backend
     restart: unless-stopped
     ports:
-      - "8080:8080" # (atau port apa pun yang Anda pakai)
+      - "${PORT:-8080}:8080"
     dns:
       - 8.8.8.8
     environment:
-      # Variabel koneksi DB untuk aplikasi Go Anda
-      # Pastikan Go Anda membaca env var ini!
+      # Variabel diambil dari file .env (jangan hardcode kredensial di sini)
+      - PORT=${PORT:-8080}
       - DB_HOST=postgres-db
-      - DB_PORT=5432
-      - DB_USER=postgres
-      - DB_PASSWORD=isfa797
-      - DB_NAME=kerajinan_kulit_stag
-      - FASTAPI_URL=http://fastapi-recommender:8000
-      - PUSHER_APP_ID=2076968
-      - PUSHER_KEY=5c6634e7321440ff7208
-      - PUSHER_SECRET=e43225d66295fb8dea9b
-      - PUSHER_CLUSTER=ap1
+      - DB_PORT=${DB_PORT:-5432}
+      - DB_USER=${DB_USER:-postgres}
+      - DB_PASSWORD=${DB_PASSWORD:?DB_PASSWORD harus diisi di .env}
+      - DB_NAME=${DB_NAME:-kerajinan_kulit_stag}
+      - JWT_SECRET=${JWT_SECRET:?JWT_SECRET harus diisi di .env}
+      - FASTAPI_URL=${FASTAPI_URL:-http://fastapi-recommender:8000}
+      - PUSHER_APP_ID=${PUSHER_APP_ID:?PUSHER_APP_ID harus diisi di .env}
+      - PUSHER_KEY=${PUSHER_KEY:?PUSHER_KEY harus diisi di .env}
+      - PUSHER_SECRET=${PUSHER_SECRET:?PUSHER_SECRET harus diisi di .env}
+      - PUSHER_CLUSTER=${PUSHER_CLUSTER:-ap1}
+      - FIREBASE_CREDENTIALS_FILE=/app/serviceAccountKey.json
+      - FIREBASE_PROJECT_ID=${FIREBASE_PROJECT_ID:-}
     volumes:
       - ./Go-API-KerajinanKulit/uploads:/app/uploads
+      - ./Go-API-KerajinanKulit/serviceAccountKey.json:/app/serviceAccountKey.json:ro
     depends_on:
-      # Suruh Go menunggu sampai DB 'sehat'
       postgres-db:
         condition: service_healthy
     networks:
@@ -39,49 +42,47 @@ services:
     container_name: postgres_db
     restart: unless-stopped
     environment:
-      - POSTGRES_USER=postgres
-      - POSTGRES_PASSWORD=isfa797
-      - POSTGRES_DB=kerajinan_kulit_stag
+      - POSTGRES_USER=${DB_USER:-postgres}
+      - POSTGRES_PASSWORD=${DB_PASSWORD:?DB_PASSWORD harus diisi di .env}
+      - POSTGRES_DB=${DB_NAME:-kerajinan_kulit_stag}
     volumes:
       - postgres-data:/var/lib/postgresql/data
     networks:
       - app-network
-    #  Cara Docker mengecek 'kesehatan' DB
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postgres -d kerajinan_kulit_stag"]
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-postgres} -d ${DB_NAME:-kerajinan_kulit_stag}"]
       interval: 5s
       timeout: 5s
       retries: 5
 
-  # 3. LAYANAN FASTAPI
+  # Layanan 3: FastAPI Recommender
   fastapi-recommender:
     build:
-      context: ./Fast-API-TfIdfandCosineRecommendation # Path ke folder FastAPI Anda
-      dockerfile: DockerFile # Nama file Docker Anda
+      context: ./Fast-API-TfIdfandCosineRecommendation
+      dockerfile: DockerFile
       network: host
     container_name: fastapi_recommender_service
     ports:
-      - "8000:8000" # Sesuai dengan Dockerfile Anda
+      - "8000:8000"
     environment:
-      # Menggunakan nama service 'postgres_db' sebagai host
-      DATABASE_URL: "postgresql://postgres:isfa797@postgres_db:5432/kerajinan_kulit_stag"
+      DATABASE_URL: "postgresql://${DB_USER:-postgres}:${DB_PASSWORD:?DB_PASSWORD harus diisi di .env}@postgres-db:${DB_PORT:-5432}/${DB_NAME:-kerajinan_kulit_stag}"
     depends_on:
       postgres-db:
-        condition: service_healthy # Menunggu database siap
+        condition: service_healthy
     networks:
       - app-network
 
-  # 4. LAYANAN NGINX  PROXY
+  # Layanan 4: Nginx Reverse Proxy
   nginx-proxy:
     image: nginx:alpine
     container_name: nginx_proxy
     restart: unless-stopped
     ports:
-      - "80:80"   # HTTP
-      - "443:443" # HTTPS (jika pakai SSL)
+      - "80:80"
+      - "443:443"
     volumes:
-      - ./nginx/conf.d:/etc/nginx/conf.d:ro  # Custom config
-      - ./nginx/certs:/etc/nginx/certs:ro    # SSL certificates (opsional)
+      - ./nginx/conf.d:/etc/nginx/conf.d:ro
+      - ./nginx/certs:/etc/nginx/certs:ro
     depends_on:
       - astro-portfolio
       - go-app
@@ -89,24 +90,52 @@ services:
     networks:
       - app-network
 
-  # 5. ASTRO PORTFOLIO (Static Site)
+  # Layanan 5: Astro Portfolio (Static Site)
   astro-portfolio:
-      build:
-        context: ./astro-portfolio  # ← Path ke folder Astro Anda
-        dockerfile: Dockerfile.astro
-      container_name: astro_portfolio
-      restart: unless-stopped
-      # Tidak perlu expose port ke host, cukup ke internal network
-      expose:
-        - "80"
-      networks:
-        - app-network
-      # Optional: healthcheck
-      healthcheck:
-        test: [ "CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:80/" ]
-        interval: 10s
-        timeout: 5s
-        retries: 3
+    build:
+      context: ./astro-portfolio
+      dockerfile: Dockerfile.astro
+    container_name: astro_portfolio
+    restart: unless-stopped
+    expose:
+      - "80"
+    networks:
+      - app-network
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:80/"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+  # Layanan 6: n8n Workflow Automation
+  n8n:
+    image: docker.n8n.io/n8nio/n8n
+    container_name: n8n
+    restart: unless-stopped
+    ports:
+      - "5678:5678"
+    environment:
+      - DB_TYPE=postgresdb
+      - DB_POSTGRESDB_HOST=postgres-db
+      - DB_POSTGRESDB_PORT=${DB_PORT:-5432}
+      - DB_POSTGRESDB_DATABASE=${N8N_DB_NAME:-n8n_db}
+      - DB_POSTGRESDB_USER=${DB_USER:-postgres}
+      - DB_POSTGRESDB_PASSWORD=${DB_PASSWORD:?DB_PASSWORD harus diisi di .env}
+      - N8N_HOST=${N8N_HOST:-localhost}
+      - N8N_PORT=5678
+      - N8N_PROTOCOL=${N8N_PROTOCOL:-http}
+      - WEBHOOK_URL=${N8N_WEBHOOK_URL:-http://localhost:5678/}
+      - N8N_ENCRYPTION_KEY=${N8N_ENCRYPTION_KEY:?N8N_ENCRYPTION_KEY harus diisi di .env}
+      - N8N_SECURE_COOKIE=${N8N_SECURE_COOKIE:-false}
+      - EXECUTIONS_DATA_SAVE_ON_SUCCESS=none
+      - EXECUTIONS_DATA_SAVE_ON_ERROR=all
+    volumes:
+      - ./n8n_data:/home/node/.n8n
+    depends_on:
+      postgres-db:
+        condition: service_healthy
+    networks:
+      - app-network
 
 networks:
   app-network:
@@ -114,4 +143,5 @@ networks:
 
 volumes:
   postgres-data:
-  go-uploads: # (jika Anda pakai volume uploads)
+  go-uploads:
+  n8n_data:

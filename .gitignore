@@ -1,5 +1,29 @@
+# Environment variables
 .env
+.env.*
+!.env.example
+
+# Firebase & Google credentials
 serviceAccountKey.json
 serviceAccountKey3.json
+*serviceAccount*.json
+*firebase-adminsdk*.json
 google-services.json
+
+# Keys & Certificates
+*.pem
+*.key
+*.p12
+*.crt
+
+# Local test scripts
 test_fcm.go
+
+# Build artifacts
+main
+*.exe
+*.out
+
+# OS files
+.DS_Store
+Thumbs.db
